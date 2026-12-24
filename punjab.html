@@ -1,0 +1,1651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHIWRITI | Punjab 2027 Election Intelligence (Public Demo)</title>
+  <meta name="description" content="Public demo of SHIWRITI Punjab 2027 election intelligence: past results, poll issues, daily news trends, neutral strategy workflow, and Punjabi-English-Hindi glossary.">
+  <meta name="theme-color" content="#0c1725">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230c1725%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2246%22%20fill%3D%22%23efd092%22%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Gurmukhi:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0c1725;
+      --navy-2: #111f31;
+      --surface: #132235;
+      --surface-2: #182b42;
+      --ink: #f4f5f7;
+      --muted: #c7d1dd;
+      --subtle: #96a6ba;
+      --gold: #efd092;
+      --gold-deep: #b88d48;
+      --gold-soft: rgba(239, 208, 146, 0.12);
+      --line: #2d3c4e;
+      --gold-line: #6c5e46;
+      --ok: #78c9a3;
+      --ok-soft: rgba(120, 201, 163, 0.14);
+      --warn: #f0b35e;
+      --warn-soft: rgba(240, 179, 94, 0.14);
+      --bad: #ec8a8a;
+      --bad-soft: rgba(236, 138, 138, 0.14);
+      --bar-2017: #8da0b6;
+      --bar-2022: #5b728e;
+      --bar-2024: #d8e2ee;
+      --bar-2026: #d6aa55;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-pa: 'Noto Sans Gurmukhi', 'Gurmukhi MN', 'Raavi', 'Nirmala UI', sans-serif;
+      --font-hi: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+      --radius: 8px;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--navy); }
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--ink);
+      font: 16px/1.65 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    svg { display: block; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; text-wrap: balance; }
+    p { color: var(--muted); }
+
+    .skip-link {
+      position: fixed; top: 10px; left: 16px;
+      transform: translateY(-160%);
+      background: var(--gold); color: var(--navy);
+      padding: 10px 18px; z-index: 100; border-radius: 4px; font-weight: 600;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(12, 23, 37, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      flex-wrap: wrap; padding-block: 10px;
+    }
+    .wordmark { display: inline-flex; align-items: center; gap: 12px; }
+    .wordmark-badge {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--navy-2); border: 1px solid var(--gold-line);
+      display: grid; place-items: center;
+      font: 700 22px/1 var(--font-serif); color: var(--gold);
+    }
+    .wordmark-name {
+      display: block; font: 700 18px/1.15 var(--font-serif);
+      letter-spacing: 0.14em; color: var(--gold);
+    }
+    .wordmark-sub {
+      display: block; font-size: 9px; letter-spacing: 0.14em; color: var(--subtle);
+      text-transform: uppercase; margin-top: 2px;
+    }
+    .nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav a {
+      font-size: 13px; color: var(--muted); font-weight: 500;
+      padding: 6px 2px; border-bottom: 2px solid transparent;
+    }
+    .nav a:hover, .nav a:focus-visible { color: var(--gold); border-bottom-color: var(--gold-line); }
+    .nav a.back-link {
+      padding: 6px 12px; border: 1px solid var(--gold-line); border-radius: 4px;
+      color: var(--gold);
+    }
+    .nav a.back-link:hover { background: var(--gold-soft); }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 85% 20%, rgba(184, 141, 72, 0.12), transparent 46%), var(--navy);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      font-weight: 700; color: var(--gold); margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px); line-height: 1.14;
+      letter-spacing: -0.02em; max-width: 19ch; color: var(--ink);
+    }
+    .hero-sub {
+      margin-top: 16px; max-width: 66ch; font-size: 17px; color: var(--muted);
+    }
+    .hero-meta {
+      margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    }
+    .pill-gold { border-color: var(--gold-line); background: var(--gold-soft); color: var(--gold); }
+    .pill-warn { border-color: rgba(240, 179, 94, 0.5); background: var(--warn-soft); color: var(--warn); }
+    .pill-ok { border-color: rgba(120, 201, 163, 0.45); background: var(--ok-soft); color: var(--ok); }
+    .pill-bad { border-color: rgba(236, 138, 138, 0.45); background: var(--bad-soft); color: var(--bad); }
+
+    /* Jump tabs */
+    .section-jump {
+      margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .section-jump a {
+      padding: 9px 14px; border-radius: 6px;
+      border: 1px solid var(--line); background: var(--navy-2);
+      font-size: 13px; font-weight: 600; color: var(--ink);
+    }
+    .section-jump a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Sections */
+    .section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 38px); line-height: 1.18; color: var(--ink);
+    }
+    .section-head p { margin-top: 8px; max-width: 66ch; font-size: 15px; }
+    .section-num {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; display: block; margin-bottom: 6px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      min-width: 0;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px;
+    }
+    .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+    .card-accent { border-color: var(--gold-line); background: linear-gradient(180deg, #16263b, var(--surface)); }
+    .card h3 { font-size: 20px; line-height: 1.28; color: var(--ink); margin-bottom: 6px; }
+    .card-sub { font-size: 13px; color: var(--subtle); margin-bottom: 14px; }
+
+    .source-note {
+      margin-top: 12px; font-size: 12px; color: var(--subtle); line-height: 1.55;
+    }
+    .caveat-box {
+      margin-top: 20px; padding: 16px 18px;
+      border-left: 3px solid var(--gold-deep);
+      background: rgba(239, 208, 146, 0.06);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .caveat-box strong { color: var(--gold); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .caveat-box ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .caveat-box li + li { margin-top: 4px; }
+
+    /* Stat cards */
+    .stat-num {
+      font: 400 34px/1.1 var(--font-serif); color: var(--gold); margin-bottom: 6px;
+    }
+    .stat-label { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .stat-desc { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+    /* Buttons / Toggles */
+    .btn-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 40px; padding: 8px 14px;
+      border-radius: 6px; border: 1px solid var(--line);
+      background: var(--navy-2); color: var(--ink);
+      font-size: 13px; font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+    .btn[aria-pressed="true"], .btn-primary {
+      background: var(--gold); color: var(--navy); border-color: var(--gold);
+    }
+    .btn[aria-pressed="true"]:hover:not(:disabled),
+    .btn[aria-pressed="true"]:focus-visible,
+    .btn-primary:hover:not(:disabled) {
+      background: #ffe2a9; color: var(--navy); border-color: #ffe2a9;
+    }
+    .btn-approve { border-color: rgba(120, 201, 163, 0.5); color: var(--ok); }
+    .btn-approve:hover:not(:disabled) { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .btn-reject { border-color: rgba(236, 138, 138, 0.5); color: var(--bad); }
+    .btn-reject:hover:not(:disabled) { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Charts */
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+    .chart-wrap { width: 100%; overflow-x: auto; }
+    .chart-wrap svg { width: 100%; height: auto; min-width: 320px; }
+
+    /* Tables */
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin-top: 10px; -webkit-overflow-scrolling: touch; }
+    td.nowrap { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 11px 12px; text-align: left;
+      border-bottom: 1px solid var(--line); vertical-align: top;
+    }
+    th {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--gold); background: rgba(12, 23, 37, 0.55); font-weight: 600;
+      white-space: nowrap;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    .delta-up { color: var(--warn); font-weight: 600; }
+    .delta-flat { color: var(--muted); font-weight: 600; }
+
+    /* Status banner in trends */
+    .banner {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+      padding: 14px 16px; border-radius: var(--radius);
+      border: 1px solid var(--line); background: var(--navy-2);
+      margin-bottom: 18px;
+    }
+    .banner-sample { border-color: rgba(240, 179, 94, 0.55); background: var(--warn-soft); }
+    .banner-live { border-color: rgba(120, 201, 163, 0.5); background: var(--ok-soft); }
+    .banner strong { color: var(--ink); font-size: 14px; display: block; }
+    .banner span { font-size: 13px; color: var(--muted); }
+
+    .controls-row {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 18px;
+    }
+    .control-field { display: flex; flex-direction: column; gap: 6px; min-width: 240px; }
+    .control-field label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 700; }
+    .control-field select {
+      min-height: 42px; padding: 8px 12px; border-radius: 6px;
+      background: var(--navy-2); border: 1px solid var(--line); color: var(--ink);
+    }
+
+    .tooltip-bar {
+      min-height: 36px; margin-top: 10px; padding: 8px 12px;
+      border-radius: 6px; background: var(--navy-2); border: 1px solid var(--line);
+      font-size: 13px; color: var(--muted);
+    }
+
+    /* Strategy cards */
+    .strategy-card {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .strategy-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .strategy-evidence {
+      font-size: 13px; color: var(--muted);
+      padding: 10px 12px; border-radius: 6px;
+      background: var(--navy-2); border: 1px solid var(--line);
+    }
+    .strategy-evidence strong { color: var(--ink); }
+    .strategy-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .log-list { list-style: none; margin: 12px 0 0; padding: 0; }
+    .log-list li {
+      padding: 10px 12px; border-bottom: 1px solid var(--line);
+      font-size: 13px; color: var(--muted);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .log-list li:last-child { border-bottom: none; }
+    .log-empty { color: var(--subtle); font-style: italic; }
+
+    /* Scripts / Language fonts */
+    .pa { font-family: var(--font-pa); font-size: 1.08em; line-height: 1.85; color: var(--ink); }
+    .hi { font-family: var(--font-hi); font-size: 1.04em; line-height: 1.75; color: var(--ink); }
+    .wrong-text { color: var(--bad); text-decoration: line-through; text-decoration-color: rgba(236, 138, 138, 0.55); }
+    .right-text { color: var(--ok); font-weight: 600; }
+
+    /* Position grid */
+    .position-list {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px;
+    }
+    .position-item {
+      padding: 14px 16px; border-radius: 6px;
+      background: var(--navy-2); border: 1px solid var(--line); font-size: 14px; color: var(--muted);
+    }
+    .position-item strong { color: var(--ink); display: block; margin-bottom: 4px; }
+
+    /* Footer */
+    .site-footer {
+      padding: 34px 0 46px;
+      color: var(--subtle); font-size: 13px;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 20px; flex-wrap: wrap;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-4, .position-list { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 28px); }
+      .hero { padding: 40px 0 32px; }
+      .section { padding: 38px 0; }
+      .card { padding: 18px; }
+      .control-field { min-width: 100%; }
+      .nav { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="wordmark" aria-label="SHIWRITI home">
+        <span class="wordmark-badge" aria-hidden="true">S</span>
+        <span>
+          <span class="wordmark-name">SHIWRITI</span>
+          <span class="wordmark-sub">Punjab 2027 · Public Demo</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#past-elections">Past elections</a>
+        <a href="#issues">Issues</a>
+        <a href="#news-trends">News trends</a>
+        <a href="#strategy">Strategy</a>
+        <a href="#translate">Translate</a>
+        <a href="index.html" class="back-link">← Main site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">Public Demo · Punjab 2027</span>
+        <h1>Election intelligence for Punjab, built on public facts</h1>
+        <p class="hero-sub">
+          A neutral demonstration of how SHIWRITI tracks past election results, poll shifts, daily news coverage, campaign workflow approvals, and regional Punjabi translation. No client strategy, private data, or predictions appear on this public page.
+        </p>
+        <div class="hero-meta">
+          <span class="pill pill-gold">Data position: 24 Dec 2026</span>
+          <span class="pill">117 Assembly seats · 59 for majority</span>
+          <span class="pill pill-warn" id="hero-trends-badge">News trends: SAMPLE DATA</span>
+        </div>
+        <div class="section-jump" aria-label="Jump to section">
+          <a href="#past-elections">1. Past elections</a>
+          <a href="#issues">2. Issues (Aug vs Nov)</a>
+          <a href="#news-trends">3. Daily news trends</a>
+          <a href="#strategy">4. Strategy workflow</a>
+          <a href="#translate">5. Translate glossary</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Past elections -->
+    <section class="section" id="past-elections">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Section 1</span>
+            <h2>Past elections: vote share and seats</h2>
+            <p>Every major party’s vote share has swung since 2017. Compare results and the November 2026 poll side by side.</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="Past elections display mode">
+            <button type="button" class="btn" id="pe-view-chart" aria-pressed="true">Charts</button>
+            <button type="button" class="btn" id="pe-view-table" aria-pressed="false">Tables</button>
+            <button type="button" class="btn" id="pe-view-both" aria-pressed="false">Both</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 20px;">
+          <div class="card card-accent">
+            <div class="stat-num">59</div>
+            <div class="stat-label">Seats needed for a majority</div>
+            <div class="stat-desc">Out of 117 Punjab Assembly seats. No party led in 59 segments in the 2024 Lok Sabha election.</div>
+          </div>
+          <div class="card">
+            <div class="stat-num">92 → 33</div>
+            <div class="stat-label">AAP won (2022) vs led (2024)</div>
+            <div class="stat-desc">Vote share rose from 23.7% (2017) to 42.0% (2022), then fell to 26.0% in 2024 Lok Sabha.</div>
+          </div>
+          <div class="card">
+            <div class="stat-num">6.6% → 18.6%</div>
+            <div class="stat-label">BJP 2022 vs 2024 vote share</div>
+            <div class="stat-desc">Nearly tripled between 2022 Assembly and 2024 Lok Sabha; SAD fell in every contest shown.</div>
+          </div>
+        </div>
+
+        <div class="grid-2" id="pe-charts-wrap">
+          <div class="card">
+            <h3>Vote share, %</h3>
+            <p class="card-sub">SAD and BJP are shown separately across all four columns.</p>
+            <div class="legend" aria-hidden="true">
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2017);"></span>2017 Assembly</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2022);"></span>2022 Assembly</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2024);"></span>2024 Lok Sabha</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2026);"></span>Nov 2026 poll</span>
+            </div>
+            <div class="chart-wrap" id="vote-share-chart" role="img" aria-label="Grouped bar chart of vote share percentage for AAP, Congress, SAD, and BJP across 2017 Assembly, 2022 Assembly, 2024 Lok Sabha, and Nov 2026 poll"></div>
+            <p class="source-note">Sources: Election Commission results (2017 Assembly, 2022 Assembly, 2024 Lok Sabha); Vote Vibe poll (12 Nov 2026).</p>
+          </div>
+
+          <div class="card">
+            <h3>Seats won (2022) vs segments led (2024)</h3>
+            <p class="card-sub">117 Assembly seats total. Dashed line marks 59 for a majority.</p>
+            <div class="legend" aria-hidden="true">
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2017);"></span>Won in 2022 Assembly</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2026);"></span>Segments led in 2024 Lok Sabha</span>
+            </div>
+            <div class="chart-wrap" id="seats-chart" role="img" aria-label="Grouped bar chart comparing 2022 Assembly seats won and 2024 Lok Sabha Assembly segments led for AAP, Congress, SAD, BJP, and Others"></div>
+            <p class="source-note">Sources: Election Commission results (2022 Assembly); PTI analysis of 2024 Lok Sabha votes by Assembly segment.</p>
+          </div>
+        </div>
+
+        <div class="grid-2 hidden" id="pe-tables-wrap" style="margin-top: 20px;">
+          <div class="card">
+            <h3>Vote share table (%)</h3>
+            <p class="card-sub">Exact published percentages; SAD and BJP shown separately.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Party</th>
+                    <th scope="col" class="num">2017 Assembly</th>
+                    <th scope="col" class="num">2022 Assembly</th>
+                    <th scope="col" class="num">2024 Lok Sabha</th>
+                    <th scope="col" class="num">Nov 2026 poll</th>
+                  </tr>
+                </thead>
+                <tbody id="vote-share-tbody"></tbody>
+              </table>
+            </div>
+            <p class="source-note">Sources: Election Commission results (2017, 2022, 2024); Vote Vibe poll (12 Nov 2026).</p>
+          </div>
+
+          <div class="card">
+            <h3>Seats table (117 total, 59 majority)</h3>
+            <p class="card-sub">2022 Assembly seats won compared with 2024 Lok Sabha segment leads.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Party</th>
+                    <th scope="col" class="num">Won in 2022</th>
+                    <th scope="col" class="num">Segments led in 2024</th>
+                  </tr>
+                </thead>
+                <tbody id="seats-tbody"></tbody>
+              </table>
+            </div>
+            <p class="source-note">Sources: Election Commission results (2022); PTI analysis (2024 segments led).</p>
+          </div>
+        </div>
+
+        <div class="caveat-box">
+          <strong>Important caveats (always read alongside figures)</strong>
+          <ul>
+            <li>A poll is not a result.</li>
+            <li>Lok Sabha and Assembly votes are not like for like.</li>
+            <li>The August 2026 poll’s Punjab sample size was not published.</li>
+            <li>Other polls disagree, so make no prediction.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Issues -->
+    <section class="section" id="issues">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Section 2</span>
+            <h2>Issues: August vs November 2026 polls</h2>
+            <p>Share of Punjab respondents (%) comparing Vote Vibe polls from 25 August 2026 and 12 November 2026.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Poll shift chart, %</h3>
+            <p class="card-sub">Vote Vibe polls: 25 Aug 2026 vs 12 Nov 2026.</p>
+            <div class="legend" aria-hidden="true">
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2017);"></span>25 Aug 2026</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2026);"></span>12 Nov 2026</span>
+            </div>
+            <div class="chart-wrap" id="issues-chart" role="img" aria-label="Grouped bar chart comparing August 2026 and November 2026 Vote Vibe poll percentages across four measures"></div>
+            <p class="source-note">Source: Vote Vibe polls, 25 Aug and 12 Nov 2026. The August poll’s Punjab sample size was not published, so treat small moves with care.</p>
+          </div>
+
+          <div class="card">
+            <h3>Plain-English reading &amp; table</h3>
+            <p class="card-sub">Movement in percentage points between August and November 2026.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col" class="num">Aug</th>
+                    <th scope="col" class="num">Nov</th>
+                    <th scope="col" class="num">Change</th>
+                  </tr>
+                </thead>
+                <tbody id="issues-tbody"></tbody>
+              </table>
+            </div>
+            <p class="source-note">Source: Vote Vibe polls, 25 Aug and 12 Nov 2026.</p>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 20px;" id="issues-cards"></div>
+
+        <div class="card" style="margin-top: 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <h3>Position at 24 Dec 2026</h3>
+            <span class="pill pill-warn">Recheck before publishing</span>
+          </div>
+          <div class="position-list">
+            <div class="position-item">
+              <strong>SAD–BJP alliance</strong>
+              Revived on 24 Nov 2026, with the seat split reported but not announced.
+            </div>
+            <div class="position-item">
+              <strong>Akali Dal (WPD) front</strong>
+              Polled 8.1% (Vote Vibe, 12 Nov 2026).
+            </div>
+            <div class="position-item">
+              <strong>AAP candidate list</strong>
+              AAP has named its candidates.
+            </div>
+            <div class="position-item">
+              <strong>Election schedule</strong>
+              Polling is expected in February 2027, with no dates announced when last checked.
+            </div>
+          </div>
+          <p class="source-note">Position summary as of 24 Dec 2026 per project brief. Verify official Election Commission announcements before public circulation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Daily news trends -->
+    <section class="section" id="news-trends">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Section 3</span>
+            <h2>Daily news trends</h2>
+            <p>Counts of daily news articles by issue and language, compared against each issue’s previous 7-day average. These are <strong>news trends</strong>, not X trends or voter opinion.</p>
+          </div>
+        </div>
+
+        <div class="banner banner-sample" id="trends-banner" role="status" aria-live="polite">
+          <div>
+            <strong id="trends-banner-title">SAMPLE DATA — Illustrative news trends</strong>
+            <span id="trends-banner-desc">No Google Sheet CSV URL is connected yet. Replace <code>COUNTS_CSV_URL</code> inside this file to load live rows from your <code>Free counts</code> tab.</span>
+          </div>
+          <span class="pill pill-warn" id="trends-banner-pill">SAMPLE DATA</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="control-field">
+            <label for="issue-select">Issue &amp; source</label>
+            <select id="issue-select"></select>
+          </div>
+          <div>
+            <div class="btn-group" role="group" aria-label="Chart date range">
+              <button type="button" class="btn" id="range-7" aria-pressed="false">7 days</button>
+              <button type="button" class="btn" id="range-14" aria-pressed="true">14 days</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <h3 id="trends-chart-title">News article counts</h3>
+              <span class="pill" id="trends-latest-pill">Latest: —</span>
+            </div>
+            <p class="card-sub" id="trends-chart-sub">Daily items vs previous 7-day average.</p>
+            <div class="legend" aria-hidden="true">
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2026);"></span>Daily news items</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--bar-2017);"></span>Previous 7-day average</span>
+              <span class="legend-item"><span class="swatch" style="background: var(--warn); border-radius: 50%;"></span>CHECK THIS spike</span>
+            </div>
+            <div class="chart-wrap" id="trends-chart" role="img" aria-label="Line chart of daily news article counts versus previous 7-day average"></div>
+            <div class="tooltip-bar" id="trends-tooltip" aria-live="polite">Hover or focus a point on the chart to inspect exact daily counts.</div>
+            <p class="source-note" id="trends-source-note">Source: Illustrative sample matching the Free counts sheet schema (Date UTC, Source, Issue, Items, Different outlets, Average of previous days, Times normal, Status).</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="card card-accent">
+              <h3>Our alert rule</h3>
+              <p class="card-sub">A day is flagged for review only when all three checks are met:</p>
+              <ol style="margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.75;">
+                <li><strong style="color: var(--ink);">At least 2×</strong> the average of the previous 7 days</li>
+                <li><strong style="color: var(--ink);">Seen in a second source</strong> (such as local news or YouTube)</li>
+                <li><strong style="color: var(--ink);">Confirmed by the field team</strong> as a real local issue</li>
+              </ol>
+              <p class="source-note">Rule note: A single busy website or wire story copied across outlets counts as one source.</p>
+            </div>
+
+            <div class="card">
+              <h3 id="spikes-heading">Headline spikes &amp; flagged days</h3>
+              <p class="card-sub" id="spikes-sub">Rows marked CHECK THIS or sample spike entries.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Date (UTC)</th>
+                      <th scope="col">Issue / Source</th>
+                      <th scope="col" class="num">Items</th>
+                      <th scope="col" class="num">Times</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="spikes-tbody"></tbody>
+                </table>
+              </div>
+              <div id="sample-headlines-box" style="margin-top: 14px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Strategy ("Your party" neutral view) -->
+    <section class="section" id="strategy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Section 4</span>
+            <h2>Strategy: “Your party” neutral workflow</h2>
+            <p>A party-neutral demo of how suggested changes move through human approval. Decisions are stored in <strong>this browser only</strong> — nothing is sent to a server.</p>
+          </div>
+          <button type="button" class="btn" id="clear-log-btn">Clear browser log</button>
+        </div>
+
+        <div class="grid-3" id="strategy-cards"></div>
+
+        <div class="card" style="margin-top: 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+            <h3>Dated decision log</h3>
+            <span class="pill">Saved in this browser only</span>
+          </div>
+          <p class="card-sub">Every Approve or Reject action records a timestamped entry locally.</p>
+          <ul class="log-list" id="strategy-log" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Translate -->
+    <section class="section" id="translate">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Section 5</span>
+            <h2>Translate: regional Punjabi glossary &amp; samples</h2>
+            <p>Literal word-for-word translation misses Punjab’s political meaning. Keep the original Gurmukhi beside every translation.</p>
+          </div>
+          <span class="pill pill-warn">Sample translations, awaiting native-speaker review</span>
+        </div>
+
+        <div class="banner banner-sample" style="margin-bottom: 20px;">
+          <div>
+            <strong>Sample translations, awaiting native-speaker review</strong>
+            <span>No live AI runs on this public page. Always flag sarcasm, Roman-script Punjabi, and Malwa, Majha, or Doaba usage when unsure.</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Key political glossary</h3>
+            <p class="card-sub">Terms where weak literal translation changes meaning.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Punjabi</th>
+                    <th scope="col">Wrong or weak</th>
+                    <th scope="col">Use</th>
+                  </tr>
+                </thead>
+                <tbody id="glossary-tbody"></tbody>
+              </table>
+            </div>
+            <p class="source-note">Glossary source: SHIWRITI Punjab 2027 project brief. Awaiting final sign-off from a native Punjabi editor.</p>
+          </div>
+
+          <div class="card">
+            <h3>Reviewer checklist</h3>
+            <p class="card-sub">Checks required before any translation leaves the draft stage.</p>
+            <ul style="margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.85;">
+              <li>Keep the <strong style="color: var(--ink);">original Punjabi text</strong> beside every English and Hindi line.</li>
+              <li>Flag <strong style="color: var(--ink);">sarcasm or irony</strong> — literal wording reverses the meaning.</li>
+              <li>Flag <strong style="color: var(--ink);">Roman-script Punjabi</strong> (e.g. from social media comments) for spelling ambiguity.</li>
+              <li>Flag <strong style="color: var(--ink);">Malwa, Majha, or Doaba</strong> regional phrasing when unsure.</li>
+              <li>Preserve terms like <strong style="color: var(--ink);">“Panthic”</strong> with a short context note rather than translating as “sectarian”.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h3>Sample Punjabi sentences</h3>
+          <p class="card-sub">Original Gurmukhi alongside English, Hindi, the wrong literal version, and editorial note.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Original (Punjabi)</th>
+                  <th scope="col">English (meaning)</th>
+                  <th scope="col">Hindi (meaning)</th>
+                  <th scope="col">Wrong literal version</th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="samples-tbody"></tbody>
+            </table>
+          </div>
+          <p class="source-note">Label: Sample translations, awaiting native-speaker review. Public demo examples only; not real voter quotes.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--gold); letter-spacing: 0.12em; font-family: var(--font-serif);">SHIWRITI</strong>
+        <p style="margin-top: 6px; max-width: 58ch;">
+          Public demo page for Punjab 2027. No bots, fake accounts, voter lists, or individual voter profiles. All public facts carry sources and dates.
+        </p>
+      </div>
+      <div style="text-align: left;">
+        <p><a href="index.html" style="color: var(--gold);">Back to shiwriti.github.io</a></p>
+        <p style="margin-top: 4px;">Position checked: 24 Dec 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * SINGLE CONFIGURATION CONSTANT
+       * Publish ONLY the "Free counts" tab as CSV in Google Sheets:
+       * File > Share > Publish to web > Free counts > Comma-separated values (.csv)
+       * Paste the URL between the quotes below.
+       * Leave empty ("") to show clearly labelled SAMPLE DATA.
+       * ===================================================================== */
+      const COUNTS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQtwhM35DMTEFXPtJOOmmGe57JmwPHpA4iiWqpSW7uMSLlc7SEc7a-Zl-z4reVK7Nrb0eVgpQbcWFdX/pub?gid=1461458741&single=true&output=csv";
+
+      /* ---------------------------------------------------------------------
+       * VERIFIED DATA (exact values from project brief & pitch deck)
+       * --------------------------------------------------------------------- */
+      const VOTE_SHARE = [
+        { party: 'AAP', y2017: 23.7, y2022: 42.0, y2024: 26.0, nov2026: 33.5 },
+        { party: 'Congress', y2017: 38.5, y2022: 23.0, y2024: 26.3, nov2026: 27.6 },
+        { party: 'SAD', y2017: 25.2, y2022: 18.4, y2024: 13.4, nov2026: 12.5 },
+        { party: 'BJP', y2017: 5.4, y2022: 6.6, y2024: 18.6, nov2026: 14.7 }
+      ];
+
+      const SEATS = [
+        { party: 'AAP', won2022: 92, led2024: 33 },
+        { party: 'Congress', won2022: 18, led2024: 37 },
+        { party: 'SAD', won2022: 3, led2024: 9 },
+        { party: 'BJP', won2022: 2, led2024: 23 },
+        { party: 'Others', won2022: 2, led2024: 15 }
+      ];
+
+      const ISSUES = [
+        {
+          measure: 'Drugs is top issue',
+          short: 'Drugs',
+          aug: 25.7,
+          nov: 31.1,
+          reading: 'Rising. Pulled ahead as the top issue. Lead with a local, specific plan.',
+          rising: true
+        },
+        {
+          measure: 'Jobs and migration is top issue',
+          short: 'Jobs & migration',
+          aug: 24.3,
+          nov: 23.0,
+          reading: 'Flat. Still a top issue across Punjab, but not moving upward in this window.',
+          rising: false
+        },
+        {
+          measure: 'Unhappy with state government',
+          short: 'State govt unhappiness',
+          aug: 35.4,
+          nov: 42.9,
+          reading: 'Rising. State-level dissatisfaction moved up 7.5 points between August and November.',
+          rising: true
+        },
+        {
+          measure: 'Unhappy with sitting MLA',
+          short: 'Sitting MLA unhappiness',
+          aug: 45.3,
+          nov: 52.4,
+          reading: 'Rising. Local record matters even more than the state one.',
+          rising: true
+        }
+      ];
+
+      /* Illustrative sample matching free_trend_tracker.gs "Free counts" columns.
+       * Always displayed under a visible SAMPLE DATA label. */
+      const SAMPLE_COUNTS = [
+        { date: '2026-12-10', source: 'News', issue: 'Drugs (en)', items: 24, outlets: 14, avg: 22.0, times: 1.1, status: 'Normal' },
+        { date: '2026-12-11', source: 'News', issue: 'Drugs (en)', items: 21, outlets: 12, avg: 22.3, times: 0.9, status: 'Normal' },
+        { date: '2026-12-12', source: 'News', issue: 'Drugs (en)', items: 26, outlets: 15, avg: 22.1, times: 1.2, status: 'Normal' },
+        { date: '2026-12-13', source: 'News', issue: 'Drugs (en)', items: 20, outlets: 11, avg: 22.7, times: 0.9, status: 'Normal' },
+        { date: '2026-12-14', source: 'News', issue: 'Drugs (en)', items: 25, outlets: 14, avg: 22.3, times: 1.1, status: 'Normal' },
+        { date: '2026-12-15', source: 'News', issue: 'Drugs (en)', items: 23, outlets: 13, avg: 22.7, times: 1.0, status: 'Normal' },
+        { date: '2026-12-16', source: 'News', issue: 'Drugs (en)', items: 22, outlets: 12, avg: 22.9, times: 1.0, status: 'Normal' },
+        { date: '2026-12-17', source: 'News', issue: 'Drugs (en)', items: 25, outlets: 14, avg: 23.0, times: 1.1, status: 'Normal' },
+        { date: '2026-12-18', source: 'News', issue: 'Drugs (en)', items: 27, outlets: 15, avg: 23.1, times: 1.2, status: 'Normal' },
+        { date: '2026-12-19', source: 'News', issue: 'Drugs (en)', items: 24, outlets: 13, avg: 24.0, times: 1.0, status: 'Normal' },
+        { date: '2026-12-20', source: 'News', issue: 'Drugs (en)', items: 29, outlets: 17, avg: 23.7, times: 1.2, status: 'Normal' },
+        { date: '2026-12-21', source: 'News', issue: 'Drugs (en)', items: 58, outlets: 28, avg: 25.0, times: 2.3, status: 'CHECK THIS' },
+        { date: '2026-12-22', source: 'News', issue: 'Drugs (en)', items: 64, outlets: 31, avg: 29.7, times: 2.2, status: 'CHECK THIS' },
+        { date: '2026-12-23', source: 'News', issue: 'Drugs (en)', items: 41, outlets: 21, avg: 35.6, times: 1.2, status: 'Normal' },
+
+        { date: '2026-12-10', source: 'News', issue: 'Jobs and migration (en)', items: 16, outlets: 9, avg: 15.0, times: 1.1, status: 'Normal' },
+        { date: '2026-12-11', source: 'News', issue: 'Jobs and migration (en)', items: 14, outlets: 8, avg: 15.1, times: 0.9, status: 'Normal' },
+        { date: '2026-12-12', source: 'News', issue: 'Jobs and migration (en)', items: 17, outlets: 10, avg: 15.0, times: 1.1, status: 'Normal' },
+        { date: '2026-12-13', source: 'News', issue: 'Jobs and migration (en)', items: 13, outlets: 8, avg: 15.3, times: 0.8, status: 'Normal' },
+        { date: '2026-12-14', source: 'News', issue: 'Jobs and migration (en)', items: 15, outlets: 9, avg: 15.0, times: 1.0, status: 'Normal' },
+        { date: '2026-12-15', source: 'News', issue: 'Jobs and migration (en)', items: 18, outlets: 10, avg: 15.0, times: 1.2, status: 'Normal' },
+        { date: '2026-12-16', source: 'News', issue: 'Jobs and migration (en)', items: 14, outlets: 8, avg: 15.4, times: 0.9, status: 'Normal' },
+        { date: '2026-12-17', source: 'News', issue: 'Jobs and migration (en)', items: 16, outlets: 9, avg: 15.3, times: 1.0, status: 'Normal' },
+        { date: '2026-12-18', source: 'News', issue: 'Jobs and migration (en)', items: 19, outlets: 11, avg: 15.3, times: 1.2, status: 'Normal' },
+        { date: '2026-12-19', source: 'News', issue: 'Jobs and migration (en)', items: 15, outlets: 8, avg: 16.0, times: 0.9, status: 'Normal' },
+        { date: '2026-12-20', source: 'News', issue: 'Jobs and migration (en)', items: 16, outlets: 9, avg: 15.7, times: 1.0, status: 'Normal' },
+        { date: '2026-12-21', source: 'News', issue: 'Jobs and migration (en)', items: 18, outlets: 10, avg: 16.1, times: 1.1, status: 'Normal' },
+        { date: '2026-12-22', source: 'News', issue: 'Jobs and migration (en)', items: 20, outlets: 11, avg: 16.6, times: 1.2, status: 'Normal' },
+        { date: '2026-12-23', source: 'News', issue: 'Jobs and migration (en)', items: 17, outlets: 9, avg: 16.9, times: 1.0, status: 'Normal' },
+
+        { date: '2026-12-10', source: 'News', issue: 'Law and order (en)', items: 19, outlets: 10, avg: 18.0, times: 1.1, status: 'Normal' },
+        { date: '2026-12-11', source: 'News', issue: 'Law and order (en)', items: 17, outlets: 9, avg: 18.1, times: 0.9, status: 'Normal' },
+        { date: '2026-12-12', source: 'News', issue: 'Law and order (en)', items: 21, outlets: 12, avg: 18.0, times: 1.2, status: 'Normal' },
+        { date: '2026-12-13', source: 'News', issue: 'Law and order (en)', items: 18, outlets: 10, avg: 18.4, times: 1.0, status: 'Normal' },
+        { date: '2026-12-14', source: 'News', issue: 'Law and order (en)', items: 22, outlets: 12, avg: 18.4, times: 1.2, status: 'Normal' },
+        { date: '2026-12-15', source: 'News', issue: 'Law and order (en)', items: 16, outlets: 9, avg: 19.0, times: 0.8, status: 'Normal' },
+        { date: '2026-12-16', source: 'News', issue: 'Law and order (en)', items: 20, outlets: 11, avg: 18.6, times: 1.1, status: 'Normal' },
+        { date: '2026-12-17', source: 'News', issue: 'Law and order (en)', items: 19, outlets: 10, avg: 19.0, times: 1.0, status: 'Normal' },
+        { date: '2026-12-18', source: 'News', issue: 'Law and order (en)', items: 21, outlets: 11, avg: 19.0, times: 1.1, status: 'Normal' },
+        { date: '2026-12-19', source: 'News', issue: 'Law and order (en)', items: 18, outlets: 9, avg: 19.6, times: 0.9, status: 'Normal' },
+        { date: '2026-12-20', source: 'News', issue: 'Law and order (en)', items: 24, outlets: 13, avg: 19.1, times: 1.3, status: 'Normal' },
+        { date: '2026-12-21', source: 'News', issue: 'Law and order (en)', items: 22, outlets: 12, avg: 20.0, times: 1.1, status: 'Normal' },
+        { date: '2026-12-22', source: 'News', issue: 'Law and order (en)', items: 44, outlets: 20, avg: 20.0, times: 2.2, status: 'CHECK THIS' },
+        { date: '2026-12-23', source: 'News', issue: 'Law and order (en)', items: 25, outlets: 13, avg: 24.0, times: 1.0, status: 'Normal' }
+      ];
+
+      const SAMPLE_HEADLINES = [
+        { date: '2026-12-22', issue: 'Drugs (en)', text: 'SAMPLE: Multiple outlets cover state-level de-addiction loan and rehabilitation announcements' },
+        { date: '2026-12-21', issue: 'Drugs (en)', text: 'SAMPLE: Spike in local news reports on district-level anti-drug enforcement drives' },
+        { date: '2026-12-22', issue: 'Law and order (en)', text: 'SAMPLE: Follow-up coverage across regional outlets after extortion arrest briefing' }
+      ];
+
+      const STRATEGY_SUGGESTIONS = [
+        {
+          id: 'drugs-response',
+          title: 'Prepare a local drugs-response brief',
+          sourcesCount: 2,
+          evidence: 'Source 1: Vote Vibe polls (25 Aug → 12 Nov 2026) show drugs rising from 25.7% to 31.1% (+5.4 pts). Source 2: Sample news trend rule flags 2× coverage spikes for review.',
+          action: 'Draft a one-page local plan covering prevention, treatment access, and constituency-specific facts.'
+        },
+        {
+          id: 'mla-record',
+          title: 'Lead with local sitting-record check',
+          sourcesCount: 2,
+          evidence: 'Source 1: Vote Vibe (12 Nov 2026) reports 52.4% unhappy with sitting MLA vs 42.9% with state govt. Source 2: Election Commission 2022–2024 data shows wide seat-level swings.',
+          action: 'Review booth-level work delivered in each ward and prepare plain-language progress updates.'
+        },
+        {
+          id: 'rebel-watch',
+          title: 'Review local ticket-hopeful shifts',
+          sourcesCount: 1,
+          evidence: 'Source 1 only: Single media report on seat-split expectations. No second independent source verified yet.',
+          action: 'Locked until a second independent source confirms local impact.'
+        }
+      ];
+
+      const GLOSSARY = [
+        { pa: 'ਚਿੱਟਾ', wrong: 'White', use: 'Heroin' },
+        { pa: 'ਕੱਚੇ ਮੁਲਾਜ਼ਮ', wrong: 'Raw employees', use: 'Contract or temporary staff' },
+        { pa: 'ਬੇਅਦਬੀ', wrong: 'Disrespect', use: 'Sacrilege' },
+        { pa: 'ਪੰਥਕ', wrong: 'Sectarian', use: 'Keep "Panthic", with a short note' }
+      ];
+
+      const SAMPLE_SENTENCES = [
+        {
+          pa: 'ਪਿੰਡਾਂ ਵਿੱਚ ਚਿੱਟੇ ਦਾ ਮੁੱਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਹੈ।',
+          en: 'In the villages, the heroin issue is the biggest concern.',
+          hi: 'गाँवों में चिट्टा (हेरोइन) का मुद्दा सबसे बड़ा है।',
+          wrong: 'In villages the issue of white is the biggest.',
+          note: 'Sample only. "ਚਿੱਟਾ" refers to heroin in Punjab politics, never the colour white.'
+        },
+        {
+          pa: 'ਕੱਚੇ ਮੁਲਾਜ਼ਮ ਪੱਕੀ ਨੌਕਰੀ ਦੀ ਮੰਗ ਕਰ ਰਹੇ ਹਨ।',
+          en: 'Contract staff are demanding permanent jobs.',
+          hi: 'अस्थायी/संविदा कर्मचारी स्थायी नौकरी की माँग कर रहे हैं।',
+          wrong: 'Raw employees are asking for cooked/strong jobs.',
+          note: 'Sample only. Use "contract or temporary staff" and "permanent jobs".'
+        },
+        {
+          pa: 'ਬੇਅਦਬੀ ਦੇ ਮਾਮਲੇ ਵਿੱਚ ਇਨਸਾਫ਼ ਦੀ ਉਡੀਕ ਹੈ।',
+          en: 'People are waiting for justice in the sacrilege case.',
+          hi: 'बेअदबी के मामले में न्याय का इंतज़ार है।',
+          wrong: 'Waiting for justice in the disrespect case.',
+          note: 'Sample only. Sensitive religious topic — always hold for human review.'
+        },
+        {
+          pa: 'ਪੰਥਕ ਵੋਟ ਬੈਂਕ ਇਸ ਵਾਰ ਕਈ ਧੜਿਆਂ ਵਿੱਚ ਵੰਡਿਆ ਜਾਪਦਾ ਹੈ।',
+          en: 'The Panthic vote appears split across several factions this time.',
+          hi: 'इस बार पंथक वोट कई धड़ों में बँटा हुआ दिख रहा है।',
+          wrong: 'The sectarian vote bank looks divided.',
+          note: 'Sample only. Keep "Panthic" with a brief note explaining it refers to Sikh community politics.'
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+       * SMALL DOM HELPERS (strictly plain text, never innerHTML for data)
+       * --------------------------------------------------------------------- */
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(k => {
+            if (attrs[k] !== undefined && attrs[k] !== null) node.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function svgEl(tag, attrs, text) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(k => {
+            if (attrs[k] !== undefined && attrs[k] !== null) node.setAttribute(k, String(attrs[k]));
+          });
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      /* ---------------------------------------------------------------------
+       * SECTION 1: PAST ELECTIONS (grouped SVG charts + tables)
+       * --------------------------------------------------------------------- */
+      function renderGroupedBarChart(containerId, categories, series, maxValue, options) {
+        const host = document.getElementById(containerId);
+        clearNode(host);
+        const W = 540, H = 300;
+        const pad = { top: 24, right: 16, bottom: 48, left: 40 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+        const step = options.tickStep || 10;
+        for (let v = 0; v <= maxValue; v += step) {
+          const y = pad.top + plotH - (v / maxValue) * plotH;
+          svg.appendChild(svgEl('line', {
+            x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+            stroke: '#2d3c4e', 'stroke-width': 1
+          }));
+          svg.appendChild(svgEl('text', {
+            x: pad.left - 8, y: y + 4, 'text-anchor': 'end',
+            fill: '#96a6ba', 'font-size': 11
+          }, v));
+        }
+
+        if (options.refLine) {
+          const ry = pad.top + plotH - (options.refLine.value / maxValue) * plotH;
+          svg.appendChild(svgEl('line', {
+            x1: pad.left, y1: ry, x2: W - pad.right, y2: ry,
+            stroke: '#efd092', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+          }));
+          svg.appendChild(svgEl('text', {
+            x: W - pad.right - 2, y: ry - 6, 'text-anchor': 'end',
+            fill: '#efd092', 'font-size': 10, 'font-weight': 600
+          }, options.refLine.label));
+        }
+
+        const catW = plotW / categories.length;
+        const groupW = catW * 0.74;
+        const barW = groupW / series.length - 3;
+
+        categories.forEach((cat, ci) => {
+          const groupStart = pad.left + ci * catW + (catW - groupW) / 2;
+          series.forEach((s, si) => {
+            const val = s.values[ci];
+            const bh = (val / maxValue) * plotH;
+            const x = groupStart + si * (barW + 3);
+            const y = pad.top + plotH - bh;
+            const rect = svgEl('rect', {
+              x: x.toFixed(1), y: y.toFixed(1),
+              width: Math.max(barW, 4).toFixed(1), height: Math.max(bh, 1).toFixed(1),
+              rx: 2, fill: s.color
+            });
+            rect.appendChild(svgEl('title', {}, `${cat} — ${s.label}: ${val}${options.suffix || ''}`));
+            svg.appendChild(rect);
+
+            svg.appendChild(svgEl('text', {
+              x: (x + barW / 2).toFixed(1), y: (y - 5).toFixed(1),
+              'text-anchor': 'middle', fill: '#e6ecf2', 'font-size': series.length > 3 ? 8.5 : 10
+            }, options.decimals !== undefined ? val.toFixed(options.decimals) : String(val)));
+          });
+
+          const lines = cat.split('\n');
+          lines.forEach((ln, li) => {
+            svg.appendChild(svgEl('text', {
+              x: (pad.left + ci * catW + catW / 2).toFixed(1),
+              y: pad.top + plotH + 18 + li * 13,
+              'text-anchor': 'middle', fill: '#c7d1dd', 'font-size': 11.5
+            }, ln));
+          });
+        });
+
+        host.appendChild(svg);
+      }
+
+      function initPastElections() {
+        renderGroupedBarChart(
+          'vote-share-chart',
+          VOTE_SHARE.map(d => d.party),
+          [
+            { label: '2017 Assembly', color: '#8da0b6', values: VOTE_SHARE.map(d => d.y2017) },
+            { label: '2022 Assembly', color: '#5b728e', values: VOTE_SHARE.map(d => d.y2022) },
+            { label: '2024 Lok Sabha', color: '#d8e2ee', values: VOTE_SHARE.map(d => d.y2024) },
+            { label: 'Nov 2026 poll', color: '#d6aa55', values: VOTE_SHARE.map(d => d.nov2026) }
+          ],
+          50,
+          { tickStep: 10, suffix: '%', decimals: 1 }
+        );
+
+        renderGroupedBarChart(
+          'seats-chart',
+          SEATS.map(d => d.party),
+          [
+            { label: 'Won in 2022', color: '#8da0b6', values: SEATS.map(d => d.won2022) },
+            { label: 'Segments led in 2024', color: '#d6aa55', values: SEATS.map(d => d.led2024) }
+          ],
+          100,
+          { tickStep: 20, refLine: { value: 59, label: '59 majority' } }
+        );
+
+        const vsBody = document.getElementById('vote-share-tbody');
+        VOTE_SHARE.forEach(d => {
+          const tr = el('tr');
+          tr.appendChild(el('td', { style: 'font-weight:600;color:var(--ink)' }, d.party));
+          [d.y2017, d.y2022, d.y2024, d.nov2026].forEach(v => {
+            tr.appendChild(el('td', { class: 'num' }, v.toFixed(1) + '%'));
+          });
+          vsBody.appendChild(tr);
+        });
+
+        const sBody = document.getElementById('seats-tbody');
+        SEATS.forEach(d => {
+          const tr = el('tr');
+          tr.appendChild(el('td', { style: 'font-weight:600;color:var(--ink)' }, d.party));
+          tr.appendChild(el('td', { class: 'num' }, d.won2022));
+          tr.appendChild(el('td', { class: 'num' }, d.led2024));
+          sBody.appendChild(tr);
+        });
+
+        const chartsWrap = document.getElementById('pe-charts-wrap');
+        const tablesWrap = document.getElementById('pe-tables-wrap');
+        const btns = {
+          chart: document.getElementById('pe-view-chart'),
+          table: document.getElementById('pe-view-table'),
+          both: document.getElementById('pe-view-both')
+        };
+        function setMode(mode) {
+          Object.keys(btns).forEach(k => btns[k].setAttribute('aria-pressed', k === mode ? 'true' : 'false'));
+          chartsWrap.classList.toggle('hidden', mode === 'table');
+          tablesWrap.classList.toggle('hidden', mode === 'chart');
+        }
+        btns.chart.addEventListener('click', () => setMode('chart'));
+        btns.table.addEventListener('click', () => setMode('table'));
+        btns.both.addEventListener('click', () => setMode('both'));
+      }
+
+      /* ---------------------------------------------------------------------
+       * SECTION 2: ISSUES (Aug vs Nov 2026 Vote Vibe)
+       * --------------------------------------------------------------------- */
+      function initIssues() {
+        renderGroupedBarChart(
+          'issues-chart',
+          ['Drugs\ntop issue', 'Jobs &\nmigration', 'Unhappy:\nstate govt', 'Unhappy:\nsitting MLA'],
+          [
+            { label: '25 Aug 2026', color: '#8da0b6', values: ISSUES.map(i => i.aug) },
+            { label: '12 Nov 2026', color: '#d6aa55', values: ISSUES.map(i => i.nov) }
+          ],
+          60,
+          { tickStep: 15, suffix: '%', decimals: 1 }
+        );
+
+        const tbody = document.getElementById('issues-tbody');
+        const cards = document.getElementById('issues-cards');
+
+        ISSUES.forEach(item => {
+          const diff = item.nov - item.aug;
+          const sign = diff > 0 ? '+' : '−';
+          const diffText = `${sign}${Math.abs(diff).toFixed(1)} pts`;
+
+          const tr = el('tr');
+          tr.appendChild(el('td', { style: 'color:var(--ink)' }, item.measure));
+          tr.appendChild(el('td', { class: 'num' }, item.aug.toFixed(1) + '%'));
+          tr.appendChild(el('td', { class: 'num' }, item.nov.toFixed(1) + '%'));
+          tr.appendChild(el('td', { class: 'num ' + (item.rising ? 'delta-up' : 'delta-flat') }, diffText));
+          tbody.appendChild(tr);
+
+          const card = el('div', { class: 'card' });
+          card.appendChild(el('div', { class: 'stat-num', style: item.rising ? 'color:var(--warn)' : 'color:var(--muted)' }, diffText));
+          card.appendChild(el('div', { class: 'stat-label' }, item.short));
+          card.appendChild(el('div', { class: 'stat-desc' }, item.reading));
+          card.appendChild(el('div', { class: 'source-note' }, `${item.aug.toFixed(1)}% (25 Aug) → ${item.nov.toFixed(1)}% (12 Nov 2026)`));
+          cards.appendChild(card);
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+       * SECTION 3: DAILY NEWS TRENDS (CSV parser + sample fallback)
+       * --------------------------------------------------------------------- */
+      let trendRows = [];
+      let isSampleTrends = true;
+      let activeRange = 14;
+
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              cell += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cell += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(cell);
+              cell = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(cell);
+              rows.push(row);
+              row = [];
+              cell = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(cell);
+              rows.push(row);
+              row = [];
+              cell = '';
+            } else {
+              cell += ch;
+            }
+          }
+        }
+        if (cell.length || row.length) {
+          row.push(cell);
+          rows.push(row);
+        }
+        return rows.filter(r => r.some(c => c.trim() !== ''));
+      }
+
+      function normalizeCsvRows(csvText) {
+        const table = parseCSV(csvText);
+        if (table.length < 2) throw new Error('CSV has no data rows.');
+        const header = table[0].map(h => h.trim().toLowerCase());
+        const idx = name => header.findIndex(h => h.includes(name));
+        const iDate = idx('date');
+        const iSource = idx('source');
+        const iIssue = idx('issue');
+        const iItems = idx('items');
+        const iOutlets = idx('outlets');
+        const iAvg = idx('average');
+        const iTimes = idx('times');
+        const iStatus = idx('status');
+
+        if (iDate === -1 || iIssue === -1 || iItems === -1) {
+          throw new Error('CSV columns do not match the Free counts tab.');
+        }
+
+        const out = [];
+        for (let r = 1; r < table.length; r++) {
+          const cols = table[r];
+          const date = (cols[iDate] || '').trim();
+          const issue = (cols[iIssue] || '').trim();
+          const items = Number((cols[iItems] || '').trim());
+          if (!date || !issue || Number.isNaN(items)) continue;
+          const avgRaw = iAvg >= 0 ? (cols[iAvg] || '').trim() : '';
+          const timesRaw = iTimes >= 0 ? (cols[iTimes] || '').trim() : '';
+          out.push({
+            date,
+            source: iSource >= 0 ? (cols[iSource] || 'News').trim() : 'News',
+            issue,
+            items,
+            outlets: iOutlets >= 0 && cols[iOutlets] ? Number(cols[iOutlets]) || 0 : 0,
+            avg: avgRaw !== '' && !Number.isNaN(Number(avgRaw)) ? Number(avgRaw) : null,
+            times: timesRaw !== '' && !Number.isNaN(Number(timesRaw)) ? Number(timesRaw) : null,
+            status: iStatus >= 0 ? (cols[iStatus] || 'Normal').trim() : 'Normal'
+          });
+        }
+        if (!out.length) throw new Error('No valid count rows found in CSV.');
+        return out;
+      }
+
+      function seriesKey(r) {
+        return `${r.issue} · ${r.source}`;
+      }
+
+      function populateIssueSelect() {
+        const select = document.getElementById('issue-select');
+        clearNode(select);
+        const keys = Array.from(new Set(trendRows.map(seriesKey)));
+        keys.forEach(k => {
+          select.appendChild(el('option', { value: k }, k));
+        });
+      }
+
+      function renderTrendsChart() {
+        const select = document.getElementById('issue-select');
+        const chosen = select.value;
+        const rows = trendRows
+          .filter(r => seriesKey(r) === chosen)
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .slice(-activeRange);
+
+        const host = document.getElementById('trends-chart');
+        clearNode(host);
+
+        document.getElementById('trends-chart-title').textContent = chosen || 'News article counts';
+        document.getElementById('trends-chart-sub').textContent = isSampleTrends
+          ? `SAMPLE DATA · Last ${rows.length} days (daily news items vs previous 7-day average)`
+          : `Live Free counts CSV · Last ${rows.length} days (daily news items vs previous 7-day average)`;
+
+        const latest = rows[rows.length - 1];
+        document.getElementById('trends-latest-pill').textContent = latest
+          ? `Latest: ${latest.items} (${latest.date})`
+          : 'Latest: —';
+
+        if (!rows.length) {
+          host.appendChild(el('p', { class: 'source-note' }, 'No rows available for this issue.'));
+          return;
+        }
+
+        const W = 540, H = 290;
+        const pad = { top: 24, right: 20, bottom: 48, left: 42 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const maxVal = Math.max(
+          10,
+          ...rows.map(r => Math.max(r.items, r.avg || 0))
+        );
+        const yMax = Math.ceil(maxVal / 10) * 10;
+
+        const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}` });
+        const ticks = 4;
+        for (let t = 0; t <= ticks; t++) {
+          const val = Math.round((yMax / ticks) * t);
+          const y = pad.top + plotH - (val / yMax) * plotH;
+          svg.appendChild(svgEl('line', {
+            x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+            stroke: '#2d3c4e', 'stroke-width': 1
+          }));
+          svg.appendChild(svgEl('text', {
+            x: pad.left - 8, y: y + 4, 'text-anchor': 'end',
+            fill: '#96a6ba', 'font-size': 11
+          }, val));
+        }
+
+        const xAt = i => rows.length === 1
+          ? pad.left + plotW / 2
+          : pad.left + (i / (rows.length - 1)) * plotW;
+        const yAt = v => pad.top + plotH - (v / yMax) * plotH;
+
+        // Average line
+        const avgPoints = rows
+          .map((r, i) => (r.avg !== null ? `${xAt(i).toFixed(1)},${yAt(r.avg).toFixed(1)}` : null))
+          .filter(Boolean);
+        if (avgPoints.length > 1) {
+          svg.appendChild(svgEl('polyline', {
+            points: avgPoints.join(' '),
+            fill: 'none', stroke: '#8da0b6', 'stroke-width': 2, 'stroke-dasharray': '4 3'
+          }));
+        }
+
+        // Items line
+        const itemPoints = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.items).toFixed(1)}`);
+        svg.appendChild(svgEl('polyline', {
+          points: itemPoints.join(' '),
+          fill: 'none', stroke: '#d6aa55', 'stroke-width': 2.5
+        }));
+
+        const tooltip = document.getElementById('trends-tooltip');
+        function showTip(r) {
+          const avgTxt = r.avg !== null ? r.avg.toFixed(1) : '—';
+          const timesTxt = r.times !== null ? r.times.toFixed(1) + '×' : '—';
+          tooltip.textContent = `${r.date} (${r.source}): ${r.items} items across ${r.outlets} outlets · 7-day avg: ${avgTxt} · ${timesTxt} normal · Status: ${r.status}`;
+        }
+
+        rows.forEach((r, i) => {
+          const cx = xAt(i);
+          const cy = yAt(r.items);
+          const isAlert = r.status.toUpperCase() === 'CHECK THIS';
+          const dot = svgEl('circle', {
+            cx: cx.toFixed(1), cy: cy.toFixed(1),
+            r: isAlert ? 5.5 : 3.8,
+            fill: isAlert ? '#f0b35e' : '#d6aa55',
+            stroke: '#0c1725', 'stroke-width': 1.5,
+            tabindex: '0',
+            role: 'button',
+            'aria-label': `${r.date}: ${r.items} items, status ${r.status}`
+          });
+          dot.addEventListener('mouseenter', () => showTip(r));
+          dot.addEventListener('focus', () => showTip(r));
+          dot.appendChild(svgEl('title', {}, `${r.date}: ${r.items} items (${r.status})`));
+          svg.appendChild(dot);
+
+          const labelEvery = rows.length > 10 ? 2 : 1;
+          if (i % labelEvery === 0 || i === rows.length - 1) {
+            svg.appendChild(svgEl('text', {
+              x: cx.toFixed(1), y: pad.top + plotH + 20,
+              'text-anchor': 'middle', fill: '#96a6ba', 'font-size': 10
+            }, r.date.slice(5)));
+          }
+        });
+
+        host.appendChild(svg);
+      }
+
+      function renderSpikes() {
+        const tbody = document.getElementById('spikes-tbody');
+        clearNode(tbody);
+        const flagged = trendRows
+          .filter(r => r.status.toUpperCase() === 'CHECK THIS')
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 8);
+
+        if (!flagged.length) {
+          const tr = el('tr');
+          const td = el('td', { colspan: '5', style: 'color:var(--subtle);font-style:italic;' }, 'No days currently marked CHECK THIS in this dataset.');
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        } else {
+          flagged.forEach(r => {
+            const tr = el('tr');
+            tr.appendChild(el('td', { class: 'nowrap' }, r.date));
+            tr.appendChild(el('td', {}, `${r.issue} (${r.source})`));
+            tr.appendChild(el('td', { class: 'num' }, r.items));
+            tr.appendChild(el('td', { class: 'num' }, r.times !== null ? r.times.toFixed(1) + '×' : '—'));
+            const stTd = el('td');
+            stTd.appendChild(el('span', { class: 'pill pill-warn' }, r.status));
+            tr.appendChild(stTd);
+            tbody.appendChild(tr);
+          });
+        }
+
+        const hlBox = document.getElementById('sample-headlines-box');
+        clearNode(hlBox);
+        if (isSampleTrends) {
+          hlBox.appendChild(el('p', { class: 'source-note', style: 'margin-bottom:6px;color:var(--warn);font-weight:600;' }, 'Illustrative sample spike notes (NOT live headlines):'));
+          const ul = el('ul', { style: 'margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6;' });
+          SAMPLE_HEADLINES.forEach(h => {
+            ul.appendChild(el('li', {}, `${h.date} · ${h.issue}: ${h.text}`));
+          });
+          hlBox.appendChild(ul);
+        } else {
+          hlBox.appendChild(el('p', { class: 'source-note' }, 'Headlines are kept in the private Headlines tab of the sheet and are not published on this public demo unless you add a separate public feed.'));
+        }
+      }
+
+      function setTrendsStatus(mode, detail) {
+        const banner = document.getElementById('trends-banner');
+        const title = document.getElementById('trends-banner-title');
+        const desc = document.getElementById('trends-banner-desc');
+        const pill = document.getElementById('trends-banner-pill');
+        const heroBadge = document.getElementById('hero-trends-badge');
+        const sourceNote = document.getElementById('trends-source-note');
+
+        banner.classList.remove('banner-sample', 'banner-live');
+        pill.classList.remove('pill-warn', 'pill-ok');
+        heroBadge.classList.remove('pill-warn', 'pill-ok');
+
+        if (mode === 'live') {
+          isSampleTrends = false;
+          banner.classList.add('banner-live');
+          pill.classList.add('pill-ok');
+          heroBadge.classList.add('pill-ok');
+          title.textContent = 'LIVE SHEET DATA — Free counts CSV connected';
+          desc.textContent = detail;
+          pill.textContent = 'LIVE DATA';
+          heroBadge.textContent = 'News trends: LIVE CSV';
+          sourceNote.textContent = 'Source: Connected Google Sheet CSV (Free counts tab). These are news article counts, not voter opinion or X posts.';
+        } else {
+          isSampleTrends = true;
+          banner.classList.add('banner-sample');
+          pill.classList.add('pill-warn');
+          heroBadge.classList.add('pill-warn');
+          title.textContent = mode === 'error'
+            ? 'SAMPLE DATA — Live CSV could not be loaded'
+            : 'SAMPLE DATA — Illustrative news trends';
+          desc.textContent = detail;
+          pill.textContent = 'SAMPLE DATA';
+          heroBadge.textContent = 'News trends: SAMPLE DATA';
+          sourceNote.textContent = 'Source: Illustrative sample matching the Free counts tab schema. Not live articles, X trends, or voter opinion.';
+        }
+      }
+
+      async function initTrends() {
+        document.getElementById('issue-select').addEventListener('change', renderTrendsChart);
+        const r7 = document.getElementById('range-7');
+        const r14 = document.getElementById('range-14');
+        r7.addEventListener('click', () => {
+          activeRange = 7;
+          r7.setAttribute('aria-pressed', 'true');
+          r14.setAttribute('aria-pressed', 'false');
+          renderTrendsChart();
+        });
+        r14.addEventListener('click', () => {
+          activeRange = 14;
+          r7.setAttribute('aria-pressed', 'false');
+          r14.setAttribute('aria-pressed', 'true');
+          renderTrendsChart();
+        });
+
+        const url = (COUNTS_CSV_URL || '').trim();
+        if (!url) {
+          trendRows = SAMPLE_COUNTS.slice();
+          setTrendsStatus('sample', 'COUNTS_CSV_URL is empty, so clearly labelled sample news counts are displayed.');
+          populateIssueSelect();
+          renderTrendsChart();
+          renderSpikes();
+          return;
+        }
+
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          trendRows = normalizeCsvRows(text);
+          const dates = trendRows.map(r => r.date).sort();
+          const latest = dates[dates.length - 1];
+          setTrendsStatus('live', `Loaded ${trendRows.length} rows from Free counts CSV (latest UTC date: ${latest}).`);
+        } catch (err) {
+          trendRows = SAMPLE_COUNTS.slice();
+          setTrendsStatus('error', `Could not load the published CSV (${err.message || 'network or format error'}). Showing clearly labelled sample data instead.`);
+        }
+        populateIssueSelect();
+        renderTrendsChart();
+        renderSpikes();
+      }
+
+      /* ---------------------------------------------------------------------
+       * SECTION 4: STRATEGY (neutral "Your party" workflow, browser-only log)
+       * --------------------------------------------------------------------- */
+      const LOG_KEY = 'shiwriti_punjab_demo_strategy_log_v1';
+
+      function loadLog() {
+        try {
+          const raw = window.localStorage.getItem(LOG_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveLog(entries) {
+        try {
+          window.localStorage.setItem(LOG_KEY, JSON.stringify(entries));
+        } catch (_) {
+          // Ignore storage quota/private-browsing errors cleanly
+        }
+      }
+
+      function renderLog(entries) {
+        const ul = document.getElementById('strategy-log');
+        clearNode(ul);
+        if (!entries.length) {
+          ul.appendChild(el('li', { class: 'log-empty' }, 'No decisions recorded yet. Approve or Reject an unlocked suggestion above.'));
+          return;
+        }
+        entries.forEach(item => {
+          const li = el('li');
+          const left = el('span');
+          const pill = el('span', { class: 'pill ' + (item.decision === 'Approved' ? 'pill-ok' : 'pill-bad'), style: 'margin-right:8px;' }, item.decision);
+          left.appendChild(pill);
+          left.appendChild(el('span', { style: 'color:var(--ink);font-weight:500;' }, item.title));
+          li.appendChild(left);
+          li.appendChild(el('span', { style: 'color:var(--subtle);font-variant-numeric:tabular-nums;' }, item.timestamp));
+          ul.appendChild(li);
+        });
+      }
+
+      function initStrategy() {
+        const host = document.getElementById('strategy-cards');
+        let entries = loadLog();
+        renderLog(entries);
+
+        STRATEGY_SUGGESTIONS.forEach(s => {
+          const locked = s.sourcesCount < 2;
+          const card = el('div', { class: 'card strategy-card' });
+
+          const body = el('div');
+          const top = el('div', { class: 'strategy-top' });
+          top.appendChild(el('h3', {}, s.title));
+          top.appendChild(el('span', { class: 'pill ' + (locked ? 'pill-warn' : 'pill-ok') },
+            locked ? 'Needs a second source' : `${s.sourcesCount} sources`));
+          body.appendChild(top);
+          body.appendChild(el('p', { style: 'font-size:14px;margin:10px 0 12px;' }, s.action));
+          const ev = el('div', { class: 'strategy-evidence' });
+          ev.appendChild(el('strong', {}, 'Evidence: '));
+          ev.appendChild(document.createTextNode(s.evidence));
+          body.appendChild(ev);
+          card.appendChild(body);
+
+          const actions = el('div', { class: 'strategy-actions' });
+          const approveBtn = el('button', { type: 'button', class: 'btn btn-approve' }, 'Approve');
+          const rejectBtn = el('button', { type: 'button', class: 'btn btn-reject' }, 'Reject');
+          if (locked) {
+            approveBtn.disabled = true;
+            rejectBtn.disabled = true;
+            actions.appendChild(approveBtn);
+            actions.appendChild(rejectBtn);
+            actions.appendChild(el('span', { style: 'font-size:12px;color:var(--warn);' }, 'Locked: single source only'));
+          } else {
+            const record = decision => {
+              const now = new Date();
+              const stamp = now.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+              entries.unshift({ id: s.id, title: s.title, decision, timestamp: stamp });
+              saveLog(entries);
+              renderLog(entries);
+            };
+            approveBtn.addEventListener('click', () => record('Approved'));
+            rejectBtn.addEventListener('click', () => record('Rejected'));
+            actions.appendChild(approveBtn);
+            actions.appendChild(rejectBtn);
+          }
+          card.appendChild(actions);
+          host.appendChild(card);
+        });
+
+        document.getElementById('clear-log-btn').addEventListener('click', () => {
+          entries = [];
+          saveLog(entries);
+          renderLog(entries);
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+       * SECTION 5: TRANSLATE (glossary + samples)
+       * --------------------------------------------------------------------- */
+      function initTranslate() {
+        const gBody = document.getElementById('glossary-tbody');
+        GLOSSARY.forEach(g => {
+          const tr = el('tr');
+          tr.appendChild(el('td', { class: 'pa', lang: 'pa' }, g.pa));
+          tr.appendChild(el('td', { class: 'wrong-text' }, g.wrong));
+          tr.appendChild(el('td', { class: 'right-text' }, g.use));
+          gBody.appendChild(tr);
+        });
+
+        const sBody = document.getElementById('samples-tbody');
+        SAMPLE_SENTENCES.forEach(s => {
+          const tr = el('tr');
+          tr.appendChild(el('td', { class: 'pa', lang: 'pa' }, s.pa));
+          tr.appendChild(el('td', { style: 'color:var(--ink)' }, s.en));
+          tr.appendChild(el('td', { class: 'hi', lang: 'hi' }, s.hi));
+          tr.appendChild(el('td', { class: 'wrong-text' }, s.wrong));
+          tr.appendChild(el('td', { style: 'font-size:13px;color:var(--muted)' }, s.note));
+          sBody.appendChild(tr);
+        });
+      }
+
+      initPastElections();
+      initIssues();
+      initTrends();
+      initStrategy();
+      initTranslate();
+    })();
+  </script>
+</body>
+</html>
