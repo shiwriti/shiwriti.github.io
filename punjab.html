@@ -399,7 +399,6 @@
         <a href="#news-trends">News trends</a>
         <a href="#strategy">Strategy</a>
         <a href="#translate">Translate</a>
-        <a href="https://script.google.com/macros/s/AKfycbwJKiMdXxgJ4XZ38ZccQB0aSzvwPTjM1w3mkuu0IcO5YH833VwtIn3NE9xIBs4QJ6n7/exec" target="_blank" rel="noopener noreferrer" class="back-link">Client portal ↗</a>
         <a href="index.html" class="back-link">← Main site</a>
       </nav>
     </div>
@@ -752,6 +751,7 @@
                 <thead>
                   <tr>
                     <th scope="col">Punjabi</th>
+                    <th scope="col">Transliteration</th>
                     <th scope="col">Wrong or weak</th>
                     <th scope="col">Use</th>
                   </tr>
@@ -801,6 +801,20 @@
             <p class="source-note">Label: Sample translations, awaiting native-speaker review. Public demo examples only; not real voter quotes.</p>
           </div>
         </details>
+      </div>
+    </section>
+
+    <!-- Private Client Portal Callout -->
+    <section class="section" id="client-portal" style="border-bottom: 1px solid var(--line);">
+      <div class="container">
+        <div class="card card-accent" style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+          <div style="max-width: 62ch;">
+            <span class="kicker" style="margin-bottom: 6px;">Restricted Access</span>
+            <h2 style="font-size: clamp(22px, 3vw, 30px); margin-bottom: 6px;">Private client portal</h2>
+            <p style="font-size: 14.5px;">For approved team Google accounts only. Unapproved accounts are blocked automatically and cannot view private plans, the 117-seat explorer, or decision logs.</p>
+          </div>
+          <a class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbwJKiMdXxgJ4XZ38ZccQB0aSzvwPTjM1w3mkuu0IcO5YH833VwtIn3NE9xIBs4QJ6n7/exec" target="_blank" rel="noopener noreferrer" style="min-height: 46px; padding: 10px 20px; white-space: nowrap;">Open client portal ↗</a>
+        </div>
       </div>
     </section>
   </main>
@@ -967,18 +981,18 @@
       ];
 
       const GLOSSARY = [
-        { pa: 'ਚਿੱਟਾ', wrong: 'White', use: 'Heroin' },
-        { pa: 'ਕੱਚੇ ਮੁਲਾਜ਼ਮ', wrong: 'Raw employees', use: 'Contract or temporary staff' },
-        { pa: 'ਬੇਅਦਬੀ', wrong: 'Disrespect', use: 'Sacrilege' },
-        { pa: 'ਪੰਥਕ', wrong: 'Sectarian', use: 'Keep "Panthic", with a short note' },
-        { pa: 'ਕਰਜ਼ਾ ਮਾਫ਼ੀ', wrong: 'Loan forgiveness', use: 'Farm-loan waiver' },
-        { pa: 'ਘੱਟੋ-ਘੱਟ ਸਮਰਥਨ ਮੁੱਲ', wrong: 'Minimum price', use: 'Minimum Support Price (MSP)' },
-        { pa: 'ਪਰਾਲੀ', wrong: 'Grass / straw', use: 'Paddy stubble (crop residue burning)' },
-        { pa: 'ਨਸ਼ਾ ਮੁਕਤੀ', wrong: 'Drug freedom', use: 'De-addiction / rehabilitation' },
-        { pa: 'ਪੱਕਾ ਕਰਨਾ', wrong: 'To cook / harden', use: 'Regularise (make permanent)' },
-        { pa: 'ਗੱਠਜੋੜ', wrong: 'Knot tying', use: 'Political alliance / coalition' },
-        { pa: 'ਬਾਗੀ', wrong: 'Outlaw / criminal', use: 'Rebel candidate (party dissident)' },
-        { pa: 'ਹਲਕਾ', wrong: 'Light (weight)', use: 'Constituency' }
+        { pa: 'ਚਿੱਟਾ', tr: 'Chitta', wrong: 'White', use: 'Heroin' },
+        { pa: 'ਕੱਚੇ ਮੁਲਾਜ਼ਮ', tr: 'Kachche mulazam', wrong: 'Raw employees', use: 'Contract or temporary staff' },
+        { pa: 'ਬੇਅਦਬੀ', tr: 'Beadbi', wrong: 'Disrespect', use: 'Sacrilege' },
+        { pa: 'ਪੰਥਕ', tr: 'Panthic', wrong: 'Sectarian', use: 'Keep "Panthic", with a short note' },
+        { pa: 'ਕਰਜ਼ਾ ਮਾਫ਼ੀ', tr: 'Karza maafi', wrong: 'Loan forgiveness', use: 'Farm-loan waiver' },
+        { pa: 'ਘੱਟੋ-ਘੱਟ ਸਮਰਥਨ ਮੁੱਲ', tr: 'Ghatto-ghatt samarthan mull', wrong: 'Minimum price', use: 'Minimum Support Price (MSP)' },
+        { pa: 'ਪਰਾਲੀ', tr: 'Parali', wrong: 'Grass / straw', use: 'Paddy stubble (crop residue burning)' },
+        { pa: 'ਨਸ਼ਾ ਮੁਕਤੀ', tr: 'Nasha mukti', wrong: 'Drug freedom', use: 'De-addiction / rehabilitation' },
+        { pa: 'ਪੱਕਾ ਕਰਨਾ', tr: 'Pakka karna', wrong: 'To cook / harden', use: 'Regularise (make permanent)' },
+        { pa: 'ਗੱਠਜੋੜ', tr: 'Gathjor', wrong: 'Knot tying', use: 'Political alliance / coalition' },
+        { pa: 'ਬਾਗੀ', tr: 'Baagi', wrong: 'Outlaw / criminal', use: 'Rebel candidate (party dissident)' },
+        { pa: 'ਹਲਕਾ', tr: 'Halka', wrong: 'Light (weight)', use: 'Constituency' }
       ];
 
       const SAMPLE_SENTENCES = [
@@ -1665,6 +1679,7 @@
         GLOSSARY.forEach(g => {
           const tr = el('tr');
           tr.appendChild(el('td', { class: 'pa', lang: 'pa' }, g.pa));
+          tr.appendChild(el('td', { style: 'color:var(--gold);font-style:italic;' }, g.tr));
           tr.appendChild(el('td', { class: 'wrong-text' }, g.wrong));
           tr.appendChild(el('td', { class: 'right-text' }, g.use));
           gBody.appendChild(tr);
