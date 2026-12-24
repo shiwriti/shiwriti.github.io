@@ -331,6 +331,31 @@
     }
     .position-item strong { color: var(--ink); display: block; margin-bottom: 4px; }
 
+    /* Collapsible details card */
+    details.card-details {
+      padding: 0; overflow: hidden;
+    }
+    details.card-details summary {
+      list-style: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 20px 22px;
+    }
+    details.card-details summary::-webkit-details-marker { display: none; }
+    details.card-details summary:hover { background: rgba(255, 255, 255, 0.02); }
+    .details-chevron {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--gold); white-space: nowrap;
+    }
+    .details-chevron::after {
+      content: '▾'; font-size: 15px; transition: transform 0.2s ease;
+    }
+    details.card-details[open] .details-chevron::after {
+      transform: rotate(180deg);
+    }
+    .details-body {
+      padding: 0 22px 22px; border-top: 1px solid var(--line);
+    }
+
     /* Footer */
     .site-footer {
       padding: 34px 0 46px;
@@ -391,7 +416,7 @@
         <div class="hero-meta">
           <span class="pill pill-gold">Data position: 24 Dec 2026</span>
           <span class="pill">117 Assembly seats · 59 for majority</span>
-          <span class="pill pill-warn" id="hero-trends-badge">News trends: SAMPLE DATA</span>
+          <span class="pill pill-warn" id="hero-trends-badge">News trends: Sample data</span>
         </div>
         <div class="section-jump" aria-label="Jump to section">
           <a href="#past-elections">1. Past elections</a>
@@ -602,7 +627,7 @@
         <div class="banner banner-sample" id="trends-banner" role="status" aria-live="polite">
           <div>
             <strong id="trends-banner-title">SAMPLE DATA — Illustrative news trends</strong>
-            <span id="trends-banner-desc">No Google Sheet CSV URL is connected yet. Replace <code>COUNTS_CSV_URL</code> inside this file to load live rows from your <code>Free counts</code> tab.</span>
+            <span id="trends-banner-desc">Showing illustrative news counts while live updates are unavailable. Not live articles, X trends, or voter opinion.</span>
           </div>
           <span class="pill pill-warn" id="trends-banner-pill">SAMPLE DATA</span>
         </div>
@@ -634,7 +659,7 @@
             </div>
             <div class="chart-wrap" id="trends-chart" role="img" aria-label="Line chart of daily news article counts versus previous 7-day average"></div>
             <div class="tooltip-bar" id="trends-tooltip" aria-live="polite">Hover or focus a point on the chart to inspect exact daily counts.</div>
-            <p class="source-note" id="trends-source-note">Source: Illustrative sample matching the Free counts sheet schema (Date UTC, Source, Issue, Items, Different outlets, Average of previous days, Times normal, Status).</p>
+            <p class="source-note" id="trends-source-note">Public news article counts tracked daily across English, Hindi, and Punjabi sources. Not X trends or voter opinion.</p>
           </div>
 
           <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -673,14 +698,14 @@
       </div>
     </section>
 
-    <!-- Section 4: Strategy ("Your party" neutral view) -->
+    <!-- Section 4: Strategy (Congress view) -->
     <section class="section" id="strategy">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-num">Section 4</span>
-            <h2>Strategy: “Your party” neutral workflow</h2>
-            <p>A party-neutral demo of how suggested changes move through human approval. Decisions are stored in <strong>this browser only</strong> — nothing is sent to a server.</p>
+            <h2>Strategy: Congress approval workflow</h2>
+            <p>A public demo showing how suggested campaign actions for <strong>Congress</strong> move through human approval, built strictly from public facts. Decisions are stored in <strong>this browser only</strong> — nothing is sent to a server.</p>
           </div>
           <button type="button" class="btn" id="clear-log-btn">Clear browser log</button>
         </div>
@@ -749,25 +774,32 @@
           </div>
         </div>
 
-        <div class="card" style="margin-top: 20px;">
-          <h3>Sample Punjabi sentences</h3>
-          <p class="card-sub">Original Gurmukhi alongside English, Hindi, the wrong literal version, and editorial note.</p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Original (Punjabi)</th>
-                  <th scope="col">English (meaning)</th>
-                  <th scope="col">Hindi (meaning)</th>
-                  <th scope="col">Wrong literal version</th>
-                  <th scope="col">Note</th>
-                </tr>
-              </thead>
-              <tbody id="samples-tbody"></tbody>
-            </table>
+        <details class="card card-details" style="margin-top: 20px;">
+          <summary>
+            <div>
+              <h3>Sample Punjabi sentences</h3>
+              <p class="card-sub" style="margin-bottom: 0;">Original Gurmukhi alongside English, Hindi, the wrong literal version, and editorial note.</p>
+            </div>
+            <span class="details-chevron">Show / hide</span>
+          </summary>
+          <div class="details-body">
+            <div class="table-wrap" style="margin-top: 16px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Original (Punjabi)</th>
+                    <th scope="col">English (meaning)</th>
+                    <th scope="col">Hindi (meaning)</th>
+                    <th scope="col">Wrong literal version</th>
+                    <th scope="col">Note</th>
+                  </tr>
+                </thead>
+                <tbody id="samples-tbody"></tbody>
+              </table>
+            </div>
+            <p class="source-note">Label: Sample translations, awaiting native-speaker review. Public demo examples only; not real voter quotes.</p>
           </div>
-          <p class="source-note">Label: Sample translations, awaiting native-speaker review. Public demo examples only; not real voter quotes.</p>
-        </div>
+        </details>
       </div>
     </section>
   </main>
@@ -910,22 +942,22 @@
 
       const STRATEGY_SUGGESTIONS = [
         {
-          id: 'drugs-response',
-          title: 'Prepare a local drugs-response brief',
+          id: 'congress-drugs-response',
+          title: 'Congress: local drugs-response plan',
           sourcesCount: 2,
-          evidence: 'Source 1: Vote Vibe polls (25 Aug → 12 Nov 2026) show drugs rising from 25.7% to 31.1% (+5.4 pts). Source 2: Sample news trend rule flags 2× coverage spikes for review.',
-          action: 'Draft a one-page local plan covering prevention, treatment access, and constituency-specific facts.'
+          evidence: 'Source 1: Vote Vibe polls (25 Aug → 12 Nov 2026) show drugs rising from 25.7% to 31.1% (+5.4 pts). Source 2: Daily news tracking monitors surges across English, Hindi, and Punjabi outlets.',
+          action: 'Draft a one-page constituency plan for Congress candidates covering prevention, treatment access, and local facts.'
         },
         {
-          id: 'mla-record',
-          title: 'Lead with local sitting-record check',
+          id: 'congress-mla-contrast',
+          title: 'Congress: focus on local constituency record',
           sourcesCount: 2,
-          evidence: 'Source 1: Vote Vibe (12 Nov 2026) reports 52.4% unhappy with sitting MLA vs 42.9% with state govt. Source 2: Election Commission 2022–2024 data shows wide seat-level swings.',
-          action: 'Review booth-level work delivered in each ward and prepare plain-language progress updates.'
+          evidence: 'Source 1: Vote Vibe (12 Nov 2026) reports 52.4% unhappy with sitting MLA vs 42.9% with state govt. Source 2: Election Commission data shows Congress rose from 18 seats won (2022) to 37 segments led (2024).',
+          action: 'Pair each candidate with a plain-language local record card rather than relying only on state-level messaging.'
         },
         {
-          id: 'rebel-watch',
-          title: 'Review local ticket-hopeful shifts',
+          id: 'congress-rebel-watch',
+          title: 'Congress: review rival ticket-shift impact',
           sourcesCount: 1,
           evidence: 'Source 1 only: Single media report on seat-split expectations. No second independent source verified yet.',
           action: 'Locked until a second independent source confirms local impact.'
@@ -936,7 +968,15 @@
         { pa: 'ਚਿੱਟਾ', wrong: 'White', use: 'Heroin' },
         { pa: 'ਕੱਚੇ ਮੁਲਾਜ਼ਮ', wrong: 'Raw employees', use: 'Contract or temporary staff' },
         { pa: 'ਬੇਅਦਬੀ', wrong: 'Disrespect', use: 'Sacrilege' },
-        { pa: 'ਪੰਥਕ', wrong: 'Sectarian', use: 'Keep "Panthic", with a short note' }
+        { pa: 'ਪੰਥਕ', wrong: 'Sectarian', use: 'Keep "Panthic", with a short note' },
+        { pa: 'ਕਰਜ਼ਾ ਮਾਫ਼ੀ', wrong: 'Loan forgiveness', use: 'Farm-loan waiver' },
+        { pa: 'ਘੱਟੋ-ਘੱਟ ਸਮਰਥਨ ਮੁੱਲ', wrong: 'Minimum price', use: 'Minimum Support Price (MSP)' },
+        { pa: 'ਪਰਾਲੀ', wrong: 'Grass / straw', use: 'Paddy stubble (crop residue burning)' },
+        { pa: 'ਨਸ਼ਾ ਮੁਕਤੀ', wrong: 'Drug freedom', use: 'De-addiction / rehabilitation' },
+        { pa: 'ਪੱਕਾ ਕਰਨਾ', wrong: 'To cook / harden', use: 'Regularise (make permanent)' },
+        { pa: 'ਗੱਠਜੋੜ', wrong: 'Knot tying', use: 'Political alliance / coalition' },
+        { pa: 'ਬਾਗੀ', wrong: 'Outlaw / criminal', use: 'Rebel candidate (party dissident)' },
+        { pa: 'ਹਲਕਾ', wrong: 'Light (weight)', use: 'Constituency' }
       ];
 
       const SAMPLE_SENTENCES = [
@@ -1298,7 +1338,7 @@
         document.getElementById('trends-chart-title').textContent = chosen || 'News article counts';
         document.getElementById('trends-chart-sub').textContent = isSampleTrends
           ? `SAMPLE DATA · Last ${rows.length} days (daily news items vs previous 7-day average)`
-          : `Live Free counts CSV · Last ${rows.length} days (daily news items vs previous 7-day average)`;
+          : `Last ${rows.length} days (daily news items vs previous 7-day average)`;
 
         const latest = rows[rows.length - 1];
         document.getElementById('trends-latest-pill').textContent = latest
@@ -1433,7 +1473,7 @@
           });
           hlBox.appendChild(ul);
         } else {
-          hlBox.appendChild(el('p', { class: 'source-note' }, 'Headlines are kept in the private Headlines tab of the sheet and are not published on this public demo unless you add a separate public feed.'));
+          hlBox.appendChild(el('p', { class: 'source-note' }, 'Only aggregated daily counts are shown on this public page.'));
         }
       }
 
@@ -1454,23 +1494,23 @@
           banner.classList.add('banner-live');
           pill.classList.add('pill-ok');
           heroBadge.classList.add('pill-ok');
-          title.textContent = 'LIVE SHEET DATA — Free counts CSV connected';
+          title.textContent = 'Live news trends';
           desc.textContent = detail;
-          pill.textContent = 'LIVE DATA';
-          heroBadge.textContent = 'News trends: LIVE CSV';
-          sourceNote.textContent = 'Source: Connected Google Sheet CSV (Free counts tab). These are news article counts, not voter opinion or X posts.';
+          pill.textContent = 'Live';
+          heroBadge.textContent = 'News trends: Live';
+          sourceNote.textContent = 'Public news article counts tracked daily across English, Hindi, and Punjabi sources. Not X trends or voter opinion.';
         } else {
           isSampleTrends = true;
           banner.classList.add('banner-sample');
           pill.classList.add('pill-warn');
           heroBadge.classList.add('pill-warn');
           title.textContent = mode === 'error'
-            ? 'SAMPLE DATA — Live CSV could not be loaded'
+            ? 'SAMPLE DATA — Live updates temporarily unavailable'
             : 'SAMPLE DATA — Illustrative news trends';
           desc.textContent = detail;
           pill.textContent = 'SAMPLE DATA';
-          heroBadge.textContent = 'News trends: SAMPLE DATA';
-          sourceNote.textContent = 'Source: Illustrative sample matching the Free counts tab schema. Not live articles, X trends, or voter opinion.';
+          heroBadge.textContent = 'News trends: Sample data';
+          sourceNote.textContent = 'Illustrative sample data. Not live articles, X trends, or voter opinion.';
         }
       }
 
@@ -1494,7 +1534,7 @@
         const url = (COUNTS_CSV_URL || '').trim();
         if (!url) {
           trendRows = SAMPLE_COUNTS.slice();
-          setTrendsStatus('sample', 'COUNTS_CSV_URL is empty, so clearly labelled sample news counts are displayed.');
+          setTrendsStatus('sample', 'Showing illustrative news counts while live updates are not yet active.');
           populateIssueSelect();
           renderTrendsChart();
           renderSpikes();
@@ -1508,10 +1548,10 @@
           trendRows = normalizeCsvRows(text);
           const dates = trendRows.map(r => r.date).sort();
           const latest = dates[dates.length - 1];
-          setTrendsStatus('live', `Loaded ${trendRows.length} rows from Free counts CSV (latest UTC date: ${latest}).`);
+          setTrendsStatus('live', `Updated through ${latest}. Public news article counts across English, Hindi, and Punjabi sources.`);
         } catch (err) {
           trendRows = SAMPLE_COUNTS.slice();
-          setTrendsStatus('error', `Could not load the published CSV (${err.message || 'network or format error'}). Showing clearly labelled sample data instead.`);
+          setTrendsStatus('error', 'Live updates are temporarily unavailable. Showing illustrative sample data instead.');
         }
         populateIssueSelect();
         renderTrendsChart();
