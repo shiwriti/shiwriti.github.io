@@ -116,6 +116,7 @@
     /* Hero */
     .hero {
       padding: 56px 0 44px;
+      text-align: center;
       border-bottom: 1px solid var(--line);
       background: radial-gradient(circle at 85% 20%, rgba(184, 141, 72, 0.12), transparent 46%), var(--navy);
     }
@@ -125,14 +126,15 @@
       font-weight: 700; color: var(--gold); margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(32px, 5vw, 52px); line-height: 1.14;
-      letter-spacing: -0.02em; max-width: 19ch; color: var(--ink);
+      font-size: clamp(36px, 5.4vw, 58px); line-height: 1.12;
+      letter-spacing: -0.02em; color: var(--ink); text-align: center;
+      margin-inline: auto;
     }
     .hero-sub {
-      margin-top: 16px; max-width: 66ch; font-size: 17px; color: var(--muted);
+      margin: 16px auto 0; max-width: 66ch; font-size: 17px; color: var(--muted);
     }
     .hero-meta {
-      margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px;
+      margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
     }
     .pill {
       display: inline-flex; align-items: center; gap: 6px;
@@ -147,7 +149,7 @@
 
     /* Jump tabs */
     .section-jump {
-      margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
     }
     .section-jump a {
       padding: 9px 14px; border-radius: 6px;
@@ -408,8 +410,8 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <span class="kicker">Public Demo · Punjab 2027</span>
-        <h1>Election intelligence for Punjab, built on public facts</h1>
+        <span class="kicker">Public Demo</span>
+        <h1>Punjab 2027</h1>
         <p class="hero-sub">
           A neutral demonstration of how SHIWRITI tracks past election results, poll shifts, daily news coverage, campaign workflow approvals, and regional Punjabi translation. No client strategy, private data, or predictions appear on this public page.
         </p>
