@@ -884,6 +884,20 @@
             </div>
           </div>
         </div>
+        <div class="card" style="margin-top: 20px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <h3>Punjab search interest (Google Trends)</h3>
+              <p class="card-sub" style="margin-bottom:0;">What people inside Punjab (IN-PB) searched daily, 25 Nov – 25 Dec 2026 (relative 0–100 scale).</p>
+            </div>
+            <span class="pill pill-gold">31 days · Punjab only</span>
+          </div>
+          <div class="btn-group" id="gt-toggles" style="margin-bottom:12px;" role="group" aria-label="Toggle Google Trends terms"></div>
+          <div class="chart-wrap" id="gt-chart" role="img" aria-label="31-day Google Trends line chart for Punjab showing Punjab election, Punjab jobs, chitta, farmers, and Punjab drugs"></div>
+          <div class="tooltip-bar" id="gt-tooltip" aria-live="polite">Hover or tap a point on the chart to inspect daily relative search interest (0–100).</div>
+          <p style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink);"><strong style="color:var(--gold);">Key takeaway:</strong> <strong>Punjab election</strong> peaked at <strong>100</strong> on 30 Nov (shortly after the 24 Nov alliance announcement). Searchers type <strong>“chitta”</strong> far more often than “Punjab drugs” (peak <strong>41</strong> vs <strong>2</strong>), showing why native Punjabi phrasing matters for local search and video titles.</p>
+          <p class="source-note">Source: Google Trends, Punjab (IN-PB), 25 Nov – 25 Dec 2026. Relative search interest (100 = peak popularity in this window, not raw search volume).</p>
+        </div>
       </div>
     </section>
 
@@ -2686,6 +2700,83 @@
         update();
       }
 
+      const GT_PUNJAB = [["2026-11-25",82,0,0,0,0],["2026-11-26",70,0,0,29,0],["2026-11-27",49,45,0,0,0],["2026-11-28",63,0,0,0,0],["2026-11-29",32,0,0,0,0],["2026-11-30",100,0,0,0,0],["2026-12-01",70,0,41,0,0],["2026-12-02",55,31,0,28,0],["2026-12-03",53,32,32,0,0],["2026-12-04",51,57,0,0,0],["2026-12-05",78,0,0,0,0],["2026-12-06",62,0,0,0,0],["2026-12-07",52,31,0,0,0],["2026-12-08",47,36,0,0,0],["2026-12-09",59,31,0,32,0],["2026-12-10",49,34,0,0,0],["2026-12-11",39,33,8,10,2],["2026-12-12",38,33,8,10,0],["2026-12-13",43,27,11,10,0],["2026-12-14",42,36,7,13,0],["2026-12-15",55,37,8,18,0],["2026-12-16",48,32,7,15,0],["2026-12-17",59,37,8,13,0],["2026-12-18",63,45,11,12,0],["2026-12-19",52,35,11,11,0],["2026-12-20",55,33,13,13,0],["2026-12-21",67,38,11,15,0],["2026-12-22",67,39,9,14,0],["2026-12-23",59,37,12,27,2],["2026-12-24",54,41,10,11,0],["2026-12-25",58,33,9,10,0]];
+      function initGoogleTrends() {
+        const series = [
+          { idx: 1, label: "Punjab election", color: "#efd092", on: true },
+          { idx: 2, label: "Punjab jobs", color: "#8db6e6", on: true },
+          { idx: 3, label: "chitta", color: "#f0b35e", on: true },
+          { idx: 4, label: "farmers", color: "#78c9a3", on: true },
+          { idx: 5, label: "Punjab drugs", color: "#ec8a8a", on: false }
+        ];
+        const togHost = document.getElementById("gt-toggles");
+        const chartHost = document.getElementById("gt-chart");
+        const tip = document.getElementById("gt-tooltip");
+
+        function draw() {
+          clearNode(chartHost);
+          const W = 900, H = 260;
+          const pad = { top: 18, right: 20, bottom: 38, left: 38 };
+          const plotW = W - pad.left - pad.right;
+          const plotH = H - pad.top - pad.bottom;
+          const svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H });
+          [0, 25, 50, 75, 100].forEach(v => {
+            const y = pad.top + plotH - (v / 100) * plotH;
+            svg.appendChild(svgEl("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: "#2d3c4e", "stroke-width": 1 }));
+            svg.appendChild(svgEl("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: "#96a6ba", "font-size": 11 }, v));
+          });
+          const xAt = i => pad.left + (i / (GT_PUNJAB.length - 1)) * plotW;
+          const yAt = v => pad.top + plotH - (v / 100) * plotH;
+
+          GT_PUNJAB.forEach((r, i) => {
+            if (i % 5 === 0 || i === GT_PUNJAB.length - 1) {
+              svg.appendChild(svgEl("text", { x: xAt(i).toFixed(1), y: pad.top + plotH + 20, "text-anchor": "middle", fill: "#96a6ba", "font-size": 10.5 }, r[0].slice(5)));
+            }
+          });
+
+          series.forEach(s => {
+            if (!s.on) return;
+            const pts = GT_PUNJAB.map((r, i) => xAt(i).toFixed(1) + "," + yAt(r[s.idx]).toFixed(1)).join(" ");
+            svg.appendChild(svgEl("polyline", { points: pts, fill: "none", stroke: s.color, "stroke-width": 2.3 }));
+          });
+
+          // Interactive vertical hover targets
+          GT_PUNJAB.forEach((r, i) => {
+            const hit = svgEl("rect", {
+              x: (xAt(i) - plotW / GT_PUNJAB.length / 2).toFixed(1),
+              y: pad.top,
+              width: (plotW / GT_PUNJAB.length).toFixed(1),
+              height: plotH,
+              fill: "transparent",
+              tabindex: "0"
+            });
+            const show = () => {
+              const parts = series.filter(s => s.on).map(s => s.label + ": " + r[s.idx]).join(" · ");
+              tip.textContent = r[0] + " — " + (parts || "Toggle a term above");
+            };
+            hit.addEventListener("mouseenter", show);
+            hit.addEventListener("focus", show);
+            hit.addEventListener("click", show);
+            svg.appendChild(hit);
+          });
+
+          chartHost.appendChild(svg);
+        }
+
+        series.forEach(s => {
+          const btn = el("button", { type: "button", class: "btn", "aria-pressed": s.on ? "true" : "false" }, s.label);
+          btn.style.borderColor = s.color;
+          btn.addEventListener("click", () => {
+            s.on = !s.on;
+            btn.setAttribute("aria-pressed", s.on ? "true" : "false");
+            draw();
+          });
+          togHost.appendChild(btn);
+        });
+        draw();
+      }
+
+      initGoogleTrends();
       initTranslate();
       initSeats117();
       initSeatModal();
