@@ -253,7 +253,7 @@
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
     .chart-wrap { width: 100%; overflow-x: auto; }
-    .chart-wrap svg { width: 100%; height: auto; min-width: 320px; }
+    .chart-wrap svg { width: 100%; height: auto; min-width: 0; }
 
     /* Tables */
     .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin-top: 10px; -webkit-overflow-scrolling: touch; }
@@ -272,8 +272,8 @@
     tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
 
-    .delta-up { color: var(--warn); font-weight: 600; }
-    .delta-flat { color: var(--muted); font-weight: 600; }
+    .delta-up { color: var(--warn); font-weight: 600; white-space: nowrap; }
+    .delta-flat { color: var(--muted); font-weight: 600; white-space: nowrap; }
 
     /* Status banner in trends */
     .banner {
@@ -425,7 +425,8 @@
     .exec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
     .exec-grid > * { min-width: 0; }
     .mini-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
-    .mini-list li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(52,64,78,0.55); }
+    .mini-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(52,64,78,0.55); }
+    .mini-list li > span:first-child { white-space: nowrap; }
     .mini-list li:last-child { border-bottom: none; }
     @media (max-width: 900px) { .exec-grid { grid-template-columns: 1fr; } }
 
@@ -446,11 +447,16 @@
     }
     @media (max-width: 600px) {
       .container { width: calc(100% - 28px); }
-      .hero { padding: 40px 0 32px; }
-      .section { padding: 38px 0; }
-      .card { padding: 18px; }
+      .site-header { position: static; backdrop-filter: none; }
+      .header-inner { min-height: auto; gap: 12px; padding-block: 14px; }
+      .nav { gap: 8px 14px; }
+      .nav a.back-link { padding: 6px 11px; }
+      html { scroll-padding-top: 16px; }
+      .hero { padding: 30px 0 28px; }
+      .section { padding: 34px 0; }
+      .card { padding: 16px; }
+      th, td { padding: 8px 8px; font-size: 12.5px; }
       .control-field { min-width: 100%; }
-      .nav { gap: 10px; }
     }
   </style>
 </head>
@@ -889,7 +895,7 @@
               <span class="pill">English</span>
             </div>
             <a href="assets/punjab/pamphlet-en.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size English tri-fold pamphlet sample">
-              <img class="sample-img" src="assets/punjab/pamphlet-en.jpg" alt="Sample concept tri-fold campaign pamphlet in English featuring Homes thrive, Youth rise, Punjab smiles" loading="lazy">
+              <img class="sample-img" src="assets/punjab/pamphlet-en.jpg" alt="Sample concept tri-fold campaign pamphlet in English featuring Homes thrive, Youth rise, Punjab smiles" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;">
             </a>
             <p class="source-note">Click image to view full size. Sample concept · MCMC review required.</p>
           </div>
@@ -900,7 +906,7 @@
               <span class="pill pill-gold pa" lang="pa">ਪੰਜਾਬੀ</span>
             </div>
             <a href="assets/punjab/pamphlet-pa.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Punjabi tri-fold pamphlet sample">
-              <img class="sample-img" src="assets/punjab/pamphlet-pa.jpg" alt="Sample concept tri-fold campaign pamphlet in Punjabi Gurmukhi script" loading="lazy">
+              <img class="sample-img" src="assets/punjab/pamphlet-pa.jpg" alt="Sample concept tri-fold campaign pamphlet in Punjabi Gurmukhi script" loading="lazy" style="aspect-ratio:16/9;object-fit:cover;">
             </a>
             <p class="source-note">Click image to view full size. Sample concept · Awaiting native-speaker &amp; MCMC review.</p>
           </div>
@@ -911,7 +917,7 @@
               <span class="pill">English</span>
             </div>
             <a href="assets/punjab/poster-en.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size English campaign poster sample">
-              <img class="sample-img" src="assets/punjab/poster-en.jpg" alt="Sample concept framed vertical campaign poster in English" loading="lazy">
+              <img class="sample-img" src="assets/punjab/poster-en.jpg" alt="Sample concept framed vertical campaign poster in English" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;">
             </a>
             <p class="source-note">Click image to view full size. Sample concept · MCMC review required.</p>
           </div>
@@ -922,7 +928,7 @@
               <span class="pill pill-gold pa" lang="pa">ਪੰਜਾਬੀ</span>
             </div>
             <a href="assets/punjab/poster-pa.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Punjabi campaign poster sample">
-              <img class="sample-img" src="assets/punjab/poster-pa.jpg" alt="Sample concept framed vertical campaign poster in Punjabi Gurmukhi script" loading="lazy">
+              <img class="sample-img" src="assets/punjab/poster-pa.jpg" alt="Sample concept framed vertical campaign poster in Punjabi Gurmukhi script" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;">
             </a>
             <p class="source-note">Click image to view full size. Sample concept · Awaiting native-speaker &amp; MCMC review.</p>
           </div>
