@@ -888,15 +888,18 @@
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
             <div>
               <h3>Punjab search interest (Google Trends)</h3>
-              <p class="card-sub" style="margin-bottom:0;">What people inside Punjab (IN-PB) searched daily, 25 Nov – 25 Dec 2026 (relative 0–100 scale).</p>
+              <p class="card-sub" style="margin-bottom:0;" id="gt-subtitle">What people inside Punjab (IN-PB) searched daily, 25 Sep – 25 Dec 2026 (relative 0–100 scale).</p>
             </div>
-            <span class="pill pill-gold">31 days · Punjab only</span>
+            <div class="btn-group" role="group" aria-label="Google Trends date window">
+              <button type="button" class="btn" id="gt-30" aria-pressed="false">30 days</button>
+              <button type="button" class="btn" id="gt-90" aria-pressed="true">90 days</button>
+            </div>
           </div>
           <div class="btn-group" id="gt-toggles" style="margin-bottom:12px;" role="group" aria-label="Toggle Google Trends terms"></div>
           <div class="chart-wrap" id="gt-chart" role="img" aria-label="31-day Google Trends line chart for Punjab showing Punjab election, Punjab jobs, chitta, farmers, and Punjab drugs"></div>
           <div class="tooltip-bar" id="gt-tooltip" aria-live="polite">Hover or tap a point on the chart to inspect daily relative search interest (0–100).</div>
-          <p style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink);"><strong style="color:var(--gold);">Key takeaway:</strong> <strong>Punjab election</strong> peaked at <strong>100</strong> on 30 Nov (shortly after the 24 Nov alliance announcement). Searchers type <strong>“chitta”</strong> far more often than “Punjab drugs” (peak <strong>41</strong> vs <strong>2</strong>), showing why native Punjabi phrasing matters for local search and video titles.</p>
-          <p class="source-note">Source: Google Trends, Punjab (IN-PB), 25 Nov – 25 Dec 2026. Relative search interest (100 = peak popularity in this window, not raw search volume).</p>
+          <p style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink);"><strong style="color:var(--gold);">Key takeaway:</strong> Over 90 days, <strong>Punjab election</strong> jumped from an October low (~30) to <strong>62</strong> on 12 Nov (poll day), <strong>70</strong> on 24 Nov (SAD–BJP reunion), <strong>82</strong> on 25 Nov, and peaked at <strong>100</strong> on 30 Nov. Searchers consistently type <strong>“chitta”</strong> (peaks: 33, 29, 30, 41, 32) far more than “Punjab drugs” (max <strong>2</strong>), while <strong>Punjab jobs</strong> remained steady all quarter (up to <strong>57</strong>).</p>
+          <p class="source-note">Source: Google Trends, Punjab (IN-PB), 25 Sep – 25 Dec 2026 (92 days). Relative search interest (100 = peak popularity in this window, not raw search volume).</p>
         </div>
       </div>
     </section>
@@ -2700,7 +2703,7 @@
         update();
       }
 
-      const GT_PUNJAB = [["2026-11-25",82,0,0,0,0],["2026-11-26",70,0,0,29,0],["2026-11-27",49,45,0,0,0],["2026-11-28",63,0,0,0,0],["2026-11-29",32,0,0,0,0],["2026-11-30",100,0,0,0,0],["2026-12-01",70,0,41,0,0],["2026-12-02",55,31,0,28,0],["2026-12-03",53,32,32,0,0],["2026-12-04",51,57,0,0,0],["2026-12-05",78,0,0,0,0],["2026-12-06",62,0,0,0,0],["2026-12-07",52,31,0,0,0],["2026-12-08",47,36,0,0,0],["2026-12-09",59,31,0,32,0],["2026-12-10",49,34,0,0,0],["2026-12-11",39,33,8,10,2],["2026-12-12",38,33,8,10,0],["2026-12-13",43,27,11,10,0],["2026-12-14",42,36,7,13,0],["2026-12-15",55,37,8,18,0],["2026-12-16",48,32,7,15,0],["2026-12-17",59,37,8,13,0],["2026-12-18",63,45,11,12,0],["2026-12-19",52,35,11,11,0],["2026-12-20",55,33,13,13,0],["2026-12-21",67,38,11,15,0],["2026-12-22",67,39,9,14,0],["2026-12-23",59,37,12,27,2],["2026-12-24",54,41,10,11,0],["2026-12-25",58,33,9,10,0]];
+      const GT_PUNJAB = [["2026-09-25",24,38,0,0,0],["2026-09-26",44,27,0,0,0],["2026-09-27",28,0,0,0,0],["2026-09-28",34,36,0,0,0],["2026-09-29",0,0,0,0,0],["2026-09-30",39,39,24,0,0],["2026-10-01",41,32,0,0,0],["2026-10-02",0,31,0,0,0],["2026-10-03",31,35,0,0,0],["2026-10-04",30,28,0,0,0],["2026-10-05",30,49,0,23,0],["2026-10-06",31,39,0,0,0],["2026-10-07",34,36,0,0,0],["2026-10-08",22,41,0,0,0],["2026-10-09",27,0,0,0,0],["2026-10-10",0,29,0,0,0],["2026-10-11",26,34,0,0,0],["2026-10-12",30,39,0,0,0],["2026-10-13",50,36,0,26,0],["2026-10-14",31,38,0,0,0],["2026-10-15",54,31,0,34,0],["2026-10-16",27,33,33,0,0],["2026-10-17",0,27,0,0,0],["2026-10-18",0,0,0,0,0],["2026-10-19",0,39,0,0,0],["2026-10-20",0,0,29,0,0],["2026-10-21",31,50,0,0,0],["2026-10-22",25,35,0,0,0],["2026-10-23",27,38,0,0,0],["2026-10-24",0,0,0,0,0],["2026-10-25",42,0,0,0,0],["2026-10-26",0,43,0,0,0],["2026-10-27",53,39,0,0,0],["2026-10-28",50,36,0,0,0],["2026-10-29",31,0,0,29,0],["2026-10-30",0,0,0,0,0],["2026-10-31",51,0,0,0,0],["2026-11-01",48,42,0,0,0],["2026-11-02",44,37,0,0,0],["2026-11-03",28,39,0,0,0],["2026-11-04",51,31,0,0,0],["2026-11-05",0,0,0,0,0],["2026-11-06",38,28,0,0,0],["2026-11-07",0,31,0,0,0],["2026-11-08",60,0,0,0,0],["2026-11-09",29,0,0,0,0],["2026-11-10",31,33,0,0,0],["2026-11-11",45,40,0,0,0],["2026-11-12",62,43,0,0,0],["2026-11-13",51,42,0,0,0],["2026-11-14",50,0,0,0,0],["2026-11-15",30,0,0,0,0],["2026-11-16",37,29,0,0,0],["2026-11-17",30,31,0,0,0],["2026-11-18",69,36,0,0,0],["2026-11-19",34,40,0,0,0],["2026-11-20",35,0,0,0,0],["2026-11-21",0,0,0,0,0],["2026-11-22",43,0,0,0,0],["2026-11-23",51,37,30,0,0],["2026-11-24",70,0,0,0,0],["2026-11-25",82,0,0,0,0],["2026-11-26",70,0,0,29,0],["2026-11-27",49,45,0,0,0],["2026-11-28",63,0,0,0,0],["2026-11-29",32,0,0,0,0],["2026-11-30",100,0,0,0,0],["2026-12-01",70,0,41,0,0],["2026-12-02",55,31,0,28,0],["2026-12-03",53,32,32,0,0],["2026-12-04",51,57,0,0,0],["2026-12-05",78,0,0,0,0],["2026-12-06",62,0,0,0,0],["2026-12-07",52,31,0,0,0],["2026-12-08",47,36,0,0,0],["2026-12-09",59,31,0,32,0],["2026-12-10",49,34,0,0,0],["2026-12-11",39,33,8,10,2],["2026-12-12",38,33,8,10,0],["2026-12-13",43,27,11,10,0],["2026-12-14",42,36,7,13,0],["2026-12-15",55,37,8,18,0],["2026-12-16",48,32,7,15,0],["2026-12-17",59,37,8,13,0],["2026-12-18",63,45,11,12,0],["2026-12-19",52,35,11,11,0],["2026-12-20",55,33,13,13,0],["2026-12-21",67,38,11,15,0],["2026-12-22",67,39,9,14,0],["2026-12-23",59,37,12,27,2],["2026-12-24",54,41,10,11,0],["2026-12-25",59,34,8,10,0]];
       function initGoogleTrends() {
         const series = [
           { idx: 1, label: "Punjab election", color: "#efd092", on: true },
@@ -2712,9 +2715,15 @@
         const togHost = document.getElementById("gt-toggles");
         const chartHost = document.getElementById("gt-chart");
         const tip = document.getElementById("gt-tooltip");
+        const sub = document.getElementById("gt-subtitle");
+        const b30 = document.getElementById("gt-30");
+        const b90 = document.getElementById("gt-90");
+        let winDays = 92;
 
         function draw() {
           clearNode(chartHost);
+          const data = GT_PUNJAB.slice(-winDays);
+          if (sub) sub.textContent = "What people inside Punjab (IN-PB) searched daily, " + data[0][0] + " to " + data[data.length - 1][0] + " (relative 0–100 scale).";
           const W = 900, H = 260;
           const pad = { top: 18, right: 20, bottom: 38, left: 38 };
           const plotW = W - pad.left - pad.right;
@@ -2725,27 +2734,28 @@
             svg.appendChild(svgEl("line", { x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: "#2d3c4e", "stroke-width": 1 }));
             svg.appendChild(svgEl("text", { x: pad.left - 8, y: y + 4, "text-anchor": "end", fill: "#96a6ba", "font-size": 11 }, v));
           });
-          const xAt = i => pad.left + (i / (GT_PUNJAB.length - 1)) * plotW;
+          const xAt = i => pad.left + (i / (data.length - 1)) * plotW;
           const yAt = v => pad.top + plotH - (v / 100) * plotH;
+          const labelEvery = data.length > 45 ? 10 : 5;
 
-          GT_PUNJAB.forEach((r, i) => {
-            if (i % 5 === 0 || i === GT_PUNJAB.length - 1) {
+          data.forEach((r, i) => {
+            if (i % labelEvery === 0 || i === data.length - 1) {
               svg.appendChild(svgEl("text", { x: xAt(i).toFixed(1), y: pad.top + plotH + 20, "text-anchor": "middle", fill: "#96a6ba", "font-size": 10.5 }, r[0].slice(5)));
             }
           });
 
           series.forEach(s => {
             if (!s.on) return;
-            const pts = GT_PUNJAB.map((r, i) => xAt(i).toFixed(1) + "," + yAt(r[s.idx]).toFixed(1)).join(" ");
-            svg.appendChild(svgEl("polyline", { points: pts, fill: "none", stroke: s.color, "stroke-width": 2.3 }));
+            const pts = data.map((r, i) => xAt(i).toFixed(1) + "," + yAt(r[s.idx]).toFixed(1)).join(" ");
+            svg.appendChild(svgEl("polyline", { points: pts, fill: "none", stroke: s.color, "stroke-width": data.length > 45 ? 1.8 : 2.3 }));
           });
 
           // Interactive vertical hover targets
-          GT_PUNJAB.forEach((r, i) => {
+          data.forEach((r, i) => {
             const hit = svgEl("rect", {
-              x: (xAt(i) - plotW / GT_PUNJAB.length / 2).toFixed(1),
+              x: (xAt(i) - plotW / data.length / 2).toFixed(1),
               y: pad.top,
-              width: (plotW / GT_PUNJAB.length).toFixed(1),
+              width: (plotW / data.length).toFixed(1),
               height: plotH,
               fill: "transparent",
               tabindex: "0"
@@ -2773,6 +2783,8 @@
           });
           togHost.appendChild(btn);
         });
+        b30.addEventListener("click", () => { winDays = 31; b30.setAttribute("aria-pressed", "true"); b90.setAttribute("aria-pressed", "false"); draw(); });
+        b90.addEventListener("click", () => { winDays = 92; b30.setAttribute("aria-pressed", "false"); b90.setAttribute("aria-pressed", "true"); draw(); });
         draw();
       }
 
