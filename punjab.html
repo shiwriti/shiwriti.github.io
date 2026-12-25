@@ -533,6 +533,15 @@
       th, td { padding: 8px 8px; font-size: 12.5px; }
       .control-field { min-width: 100%; }
     }
+      /* Clear chapter separation across major sections */
+    main > .section { position: relative; border-bottom: 1px solid rgba(239, 208, 146, 0.22); }
+    main > .section:nth-of-type(even) { background: #101f31; }
+    main > .section:nth-of-type(odd) { background: var(--navy); }
+    main > .section::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(239, 208, 146, 0.5) 50%, transparent);
+    }
+    #caveats { background: #09121d !important; }
   </style>
 </head>
 <body>
