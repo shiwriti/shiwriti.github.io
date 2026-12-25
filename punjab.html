@@ -770,7 +770,7 @@
           <div>
             <span class="section-num">Section 4</span>
             <h2>Strategy: Congress approval workflow</h2>
-            <p>A public demo showing how suggested campaign actions for <strong>Congress</strong> move through human approval, built strictly from public facts. Decisions are stored in <strong>this browser only</strong> — nothing is sent to a server.</p>
+            <p>Suggested campaign actions for <strong>Congress</strong> built from verified facts, with medium-by-medium deliverables. Decisions are saved in <strong>this browser only</strong> — nothing is sent to a server.</p>
           </div>
           <div class="btn-group">
             <button type="button" class="btn" id="undo-log-btn">Undo last</button>
@@ -1908,14 +1908,20 @@
       function renderLog(entries) {
         const ul = document.getElementById('strategy-log');
         clearNode(ul);
+        const undoBtn = document.getElementById('undo-log-btn');
+        const clearBtn = document.getElementById('clear-log-btn');
+        if (undoBtn) undoBtn.disabled = !entries.length;
+        if (clearBtn) clearBtn.disabled = !entries.length;
         if (!entries.length) {
-          ul.appendChild(el('li', { class: 'log-empty' }, 'No decisions recorded yet. Approve or Reject an unlocked suggestion above.'));
+          ul.appendChild(el('li', { class: 'log-empty' }, 'No decisions recorded yet. Click Approve, Hold, or Reject on a plan above.'));
           return;
         }
         entries.forEach(item => {
           const li = el('li');
           const left = el('span');
-          const pill = el('span', { class: 'pill ' + (item.decision === 'Approved' ? 'pill-ok' : 'pill-bad'), style: 'margin-right:8px;' }, item.decision);
+          const pCls = item.decision === 'Approved' ? 'pill-ok'
+            : item.decision === 'Held' ? 'pill-warn' : 'pill-bad';
+          const pill = el('span', { class: 'pill ' + pCls, style: 'margin-right:8px;' }, item.decision);
           left.appendChild(pill);
           left.appendChild(el('span', { style: 'color:var(--ink);font-weight:500;' }, item.title));
           li.appendChild(left);
@@ -1927,17 +1933,47 @@
       function initStrategy() {
         const host = document.getElementById("strategy-cards");
         let entries = loadLog();
-        renderLog(entries);
+        const badgeMap = {};
 
-        STRATEGY_SUGGESTIONS.forEach(s => {
+        function refreshCardBadges() {
+          const latest = {};
+          entries.forEach(item => { if (!(item.id in latest)) latest[item.id] = item.decision; });
+          STRATEGY_SUGGESTIONS.forEach(s => {
+            const b = badgeMap[s.id];
+            if (!b) return;
+            const locked = s.sourcesCount < 2;
+            const st = latest[s.id];
+            if (st === 'Approved') {
+              b.className = 'pill pill-ok';
+              b.textContent = 'Approved';
+            } else if (st === 'Held') {
+              b.className = 'pill pill-warn';
+              b.textContent = 'Held';
+            } else if (st === 'Rejected') {
+              b.className = 'pill pill-bad';
+              b.textContent = 'Rejected';
+            } else {
+              b.className = 'pill ' + (locked ? 'pill-warn' : 'pill-ok');
+              b.textContent = locked ? 'Needs a second source' : s.sourcesCount + ' sources';
+            }
+          });
+        }
+
+        STRATEGY_SUGGESTIONS.forEach((s, idx) => {
           const locked = s.sourcesCount < 2;
-          const card = el("div", { class: "card strategy-card" });
+          const isOddLast = (STRATEGY_SUGGESTIONS.length % 2 === 1) && (idx === STRATEGY_SUGGESTIONS.length - 1);
+          const card = el("div", {
+            class: "card strategy-card",
+            style: isOddLast ? "grid-column: 1 / -1;" : ""
+          });
 
           const body = el("div");
           const top = el("div", { class: "strategy-top" });
           top.appendChild(el("h3", {}, s.title));
-          top.appendChild(el("span", { class: "pill " + (locked ? "pill-warn" : "pill-ok") },
-            locked ? "Needs a second source" : s.sourcesCount + " sources"));
+          const badge = el("span", { class: "pill " + (locked ? "pill-warn" : "pill-ok") },
+            locked ? "Needs a second source" : s.sourcesCount + " sources");
+          badgeMap[s.id] = badge;
+          top.appendChild(badge);
           body.appendChild(top);
           body.appendChild(el("p", { style: "font-size:13.5px;margin:8px 0 10px;" }, s.action));
 
@@ -1947,17 +1983,20 @@
           body.appendChild(ev);
 
           if (s.deliverables && s.deliverables.length) {
-            const dWrap = el("div", { class: "strategy-evidence", style: "margin-top:8px;" });
-            dWrap.appendChild(el("strong", {}, "Deliverables by medium"));
-            const mList = el("div", { class: "medium-list" });
+            const det = el("details", { class: "strategy-evidence", style: "margin-top:8px;padding:0;" });
+            const sum = el("summary", { style: "cursor:pointer;padding:10px 12px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;" });
+            sum.appendChild(el("strong", {}, "Deliverables by medium (" + s.deliverables.length + ")"));
+            sum.appendChild(el("span", { style: "color:var(--gold);font-size:12px;font-weight:600;" }, "Show / hide ▾"));
+            det.appendChild(sum);
+            const mList = el("div", { class: "medium-list", style: "padding:0 12px 12px;margin-top:0;" });
             s.deliverables.forEach(pair => {
               const row = el("div", { class: "medium-row" });
               row.appendChild(el("span", { class: "medium-tag" }, pair[0]));
               row.appendChild(el("span", {}, pair[1]));
               mList.appendChild(row);
             });
-            dWrap.appendChild(mList);
-            body.appendChild(dWrap);
+            det.appendChild(mList);
+            body.appendChild(det);
           }
 
           card.appendChild(body);
@@ -1972,6 +2011,7 @@
             entries.unshift({ id: s.id, title: s.title, decision, timestamp: stamp });
             saveLog(entries);
             renderLog(entries);
+            refreshCardBadges();
           };
           if (locked) {
             approveBtn.disabled = true;
@@ -1993,17 +2033,22 @@
           host.appendChild(card);
         });
 
+        renderLog(entries);
+        refreshCardBadges();
+
         document.getElementById("undo-log-btn").addEventListener("click", () => {
           if (entries.length) {
             entries.shift();
             saveLog(entries);
             renderLog(entries);
+            refreshCardBadges();
           }
         });
         document.getElementById("clear-log-btn").addEventListener("click", () => {
           entries = [];
           saveLog(entries);
           renderLog(entries);
+          refreshCardBadges();
         });
       }
 
