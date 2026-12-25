@@ -430,6 +430,81 @@
     .mini-list li:last-child { border-bottom: none; }
     @media (max-width: 900px) { .exec-grid { grid-template-columns: 1fr; } }
 
+        /* Milestone timeline */
+    .timeline-bar {
+      margin: 26px auto 0; max-width: 920px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      text-align: left;
+    }
+    .tl-step {
+      padding: 12px 14px; border-radius: 6px;
+      background: var(--navy-2); border: 1px solid var(--line);
+    }
+    .tl-step.active { border-color: var(--gold-line); background: linear-gradient(180deg, #16263b, var(--navy-2)); }
+    .tl-date { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+    .tl-label { font-size: 13px; color: var(--ink); font-weight: 600; margin-top: 3px; line-height: 1.35; }
+    .tl-note { font-size: 11.5px; color: var(--subtle); margin-top: 2px; line-height: 1.35; }
+    @media (max-width: 720px) { .timeline-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* Interactive Punjab region SVG map */
+    .region-map-wrap {
+      display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: center;
+      margin-bottom: 16px;
+    }
+    .region-svg { width: 100%; max-width: 260px; height: auto; margin-inline: auto; display: block; }
+    .region-shape { cursor: pointer; transition: opacity 0.15s, stroke 0.15s; }
+    .region-shape:hover, .region-shape:focus-visible { opacity: 0.92; stroke: #efd092; stroke-width: 3; }
+    .region-shape.selected { stroke: #efd092; stroke-width: 3.5; }
+    @media (max-width: 720px) { .region-map-wrap { grid-template-columns: 1fr; } }
+
+    /* Swingometer */
+    .swing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .swing-control {
+      background: var(--navy-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px;
+    }
+    .swing-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .swing-control input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .maj-bar-wrap { position: relative; margin: 16px 0 10px; }
+    .maj-bar {
+      display: flex; width: 100%; height: 28px; border-radius: 6px; overflow: hidden;
+      background: var(--navy-2); border: 1px solid var(--line);
+    }
+    .maj-seg { height: 100%; transition: width 0.2s ease; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #0c1725; overflow: hidden; }
+    .maj-line {
+      position: absolute; top: -6px; bottom: -6px; left: 50.43%; width: 2px;
+      background: #ffffff; box-shadow: 0 0 6px rgba(0,0,0,0.8); pointer-events: none;
+    }
+    .maj-line-lbl { font-size: 11px; color: var(--gold); text-align: center; margin-top: 6px; font-weight: 600; }
+    @media (max-width: 720px) { .swing-grid { grid-template-columns: 1fr; } }
+
+    /* Seat Snapshot Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(6, 12, 20, 0.82); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      width: min(520px, 100%); max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--gold-line); border-radius: 10px; padding: 22px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+    }
+    .seat-row-click { cursor: pointer; }
+    .seat-row-click:hover { background: rgba(239, 208, 146, 0.08) !important; }
+    .share-bar-mini { display: grid; grid-template-columns: 76px minmax(0, 1fr) 48px; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 6px; }
+    .share-track { height: 9px; border-radius: 4px; background: var(--navy-2); overflow: hidden; }
+    .share-fill { height: 100%; border-radius: 4px; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0; }
+    details.faq-item summary {
+      cursor: pointer; list-style: none; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-weight: 600; color: var(--ink); font-size: 14.5px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item p { padding: 0 18px 16px; font-size: 14px; color: var(--muted); }
+
     /* Footer */
     .site-footer {
       padding: 34px 0 46px;
@@ -504,7 +579,30 @@
           <a href="#translate">5. Translate glossary</a>
           <a href="#print-samples">6. Print samples</a>
           <a href="#seats-117">7. All 117 seats</a>
+          <a href="#swingometer">8. Swingometer</a>
           <a class="wa-btn" href="https://api.whatsapp.com/send?text=Punjab%202027%20Election%20Briefing%20%E2%80%94%20117%20seats%20(2017%2F2022%2F2024)%2C%20daily%20news%20%26%20YouTube%20trends%2C%20and%20Punjabi%20glossary%3A%20https%3A%2F%2Fshiwriti.github.io%2Fpunjab.html" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a>
+        </div>
+        <div class="timeline-bar" aria-label="Punjab 2027 campaign timeline">
+          <div class="tl-step">
+            <div class="tl-date">24 Nov 2026</div>
+            <div class="tl-label">Alliance shift</div>
+            <div class="tl-note">SAD–BJP reunion announced</div>
+          </div>
+          <div class="tl-step active">
+            <div class="tl-date">Dec 2026 · Now</div>
+            <div class="tl-label">Live tracking &amp; prep</div>
+            <div class="tl-note">Daily news + YouTube signals</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-date">Jan 2027</div>
+            <div class="tl-label">Schedule &amp; MCMC watch</div>
+            <div class="tl-note">Awaiting official ECI dates</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-date">Feb 2027</div>
+            <div class="tl-label">Expected polling window</div>
+            <div class="tl-note">Not yet announced by ECI</div>
+          </div>
         </div>
       </div>
     </section>
@@ -948,6 +1046,39 @@
           <span class="pill pill-gold" id="seats-count-pill">117 of 117 seats</span>
         </div>
 
+        <div class="card region-map-wrap">
+          <svg class="region-svg" viewBox="0 0 260 220" role="group" aria-label="Interactive Punjab region map">
+            <!-- Majha (North) -->
+            <path class="region-shape" data-region="Majha" tabindex="0" role="button" aria-label="Filter to Majha (25 seats)"
+              d="M95,18 L158,14 L182,42 L162,76 L112,84 L74,70 L68,42 Z"
+              fill="#284768" stroke="#0c1725" stroke-width="2"/>
+            <text x="124" y="48" text-anchor="middle" fill="#f4f5f7" font-size="13" font-weight="700" pointer-events="none">MAJHA</text>
+            <text x="124" y="64" text-anchor="middle" fill="#efd092" font-size="11" pointer-events="none">25 seats</text>
+            <!-- Doaba (East-Central) -->
+            <path class="region-shape" data-region="Doaba" tabindex="0" role="button" aria-label="Filter to Doaba (23 seats)"
+              d="M112,84 L162,76 L198,96 L186,128 L128,128 L98,108 Z"
+              fill="#315a4d" stroke="#0c1725" stroke-width="2"/>
+            <text x="148" y="102" text-anchor="middle" fill="#f4f5f7" font-size="12.5" font-weight="700" pointer-events="none">DOABA</text>
+            <text x="148" y="117" text-anchor="middle" fill="#efd092" font-size="10.5" pointer-events="none">23 seats</text>
+            <!-- Malwa (South-West & South-East) -->
+            <path class="region-shape" data-region="Malwa" tabindex="0" role="button" aria-label="Filter to Malwa (69 seats)"
+              d="M34,116 L98,108 L128,128 L186,128 L226,148 L210,192 L134,206 L52,188 L22,150 Z"
+              fill="#6a5230" stroke="#0c1725" stroke-width="2"/>
+            <text x="122" y="162" text-anchor="middle" fill="#f4f5f7" font-size="14" font-weight="700" pointer-events="none">MALWA</text>
+            <text x="122" y="179" text-anchor="middle" fill="#efd092" font-size="11.5" pointer-events="none">69 seats</text>
+          </svg>
+          <div>
+            <h3 style="margin-bottom:6px;">Tap a region to filter all 117 seats</h3>
+            <p style="font-size:13.5px;margin-bottom:10px;" id="region-map-readout">Showing all <strong>117 seats</strong>. Tap <strong>Majha</strong>, <strong>Doaba</strong>, or <strong>Malwa</strong> on the map — or click any table row for a Seat Snapshot card.</p>
+            <div class="btn-group">
+              <button type="button" class="btn" id="map-btn-all" aria-pressed="true">All (117)</button>
+              <button type="button" class="btn" id="map-btn-Majha" aria-pressed="false">Majha (25)</button>
+              <button type="button" class="btn" id="map-btn-Doaba" aria-pressed="false">Doaba (23)</button>
+              <button type="button" class="btn" id="map-btn-Malwa" aria-pressed="false">Malwa (69)</button>
+            </div>
+          </div>
+        </div>
+
         <div class="exec-grid">
           <div class="card card-accent">
             <div class="stat-num" style="font-size:26px;">77 → 18 → 37</div>
@@ -1032,6 +1163,92 @@
             </table>
           </div>
           <p class="source-note">Sources: Election Commission of India 2022 Assembly results (individual links), 2017 Assembly results (INC 77, AAP 20, SAD 15, BJP 3, LIP 2), and 2024 Lok Sabha segment leads (INC 37, AAP 33, BJP 23, IND 15, SAD 9).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Interactive Swingometer -->
+    <section class="section" id="swingometer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">Section 8</span>
+            <h2>Interactive Punjab swingometer</h2>
+            <p>Test how statewide vote-share shifts affect seat totals using the real <strong>2022 ECI constituency results</strong> across all 117 seats.</p>
+          </div>
+          <span class="pill pill-warn">Illustrative swing math — NOT a prediction</span>
+        </div>
+
+        <div class="card">
+          <div class="maj-bar-wrap">
+            <div class="maj-bar" id="swing-bar" role="img" aria-label="Projected 117-seat split bar"></div>
+            <div class="maj-line" aria-hidden="true"></div>
+            <div class="maj-line-lbl">59 seats needed for majority (out of 117)</div>
+          </div>
+          <div class="summary-pills" id="swing-counts" style="justify-content:center;margin-bottom:16px;"></div>
+
+          <div class="swing-grid">
+            <div class="swing-control">
+              <div class="swing-head"><span style="color:#9fc0e6;">AAP swing</span><span id="lbl-sw-aap">0.0%</span></div>
+              <input id="sw-aap" type="range" min="-10" max="10" step="0.5" value="0">
+            </div>
+            <div class="swing-control">
+              <div class="swing-head"><span style="color:#efd092;">Congress swing</span><span id="lbl-sw-inc">0.0%</span></div>
+              <input id="sw-inc" type="range" min="-10" max="10" step="0.5" value="0">
+            </div>
+            <div class="swing-control">
+              <div class="swing-head"><span style="color:#78c9a3;">SAD swing</span><span id="lbl-sw-sad">0.0%</span></div>
+              <input id="sw-sad" type="range" min="-10" max="10" step="0.5" value="0">
+            </div>
+            <div class="swing-control">
+              <div class="swing-head"><span style="color:#f0b35e;">BJP swing</span><span id="lbl-sw-bjp">0.0%</span></div>
+              <input id="sw-bjp" type="range" min="-10" max="10" step="0.5" value="0">
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:6px;background:var(--navy-2);border:1px solid var(--line);">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);cursor:pointer;">
+              <input id="sw-pool" type="checkbox">
+              Simulate SAD–BJP alliance vote pooling
+            </label>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:12.5px;color:var(--muted);">Transfer: <strong id="lbl-sw-xfer" style="color:var(--gold);">70%</strong></span>
+              <input id="sw-xfer" type="range" min="0" max="100" step="5" value="70" style="width:130px;accent-color:var(--gold);" disabled>
+              <button type="button" class="btn" id="sw-reset">Reset to 2022</button>
+            </div>
+          </div>
+
+          <p class="source-note" id="swing-flips-note">At 0% swing, this reproduces the exact 2022 ECI Assembly result: AAP 92 · Congress 18 · SAD 3 · BJP 2 · Others 2. Move any slider to explore hypothetical flips.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">FAQ</span>
+            <h2>Common questions</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><span>Where does the election and polling data come from?</span><span style="color:var(--gold);">▾</span></summary>
+            <p>2017 and 2022 seat results come from Election Commission of India records. 2024 Assembly-segment leads follow PTI analysis of 2024 Lok Sabha results. Issue percentages are from Vote Vibe polls dated 25 Aug and 12 Nov 2026.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>Why are 2024 Lok Sabha leads shown separately from 2022 Assembly wins?</span><span style="color:var(--gold);">▾</span></summary>
+            <p>Voters often vote differently in national Lok Sabha elections versus state Assembly elections. Lok Sabha segment leads show current regional momentum, not a guaranteed Assembly outcome.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>How does the daily news &amp; YouTube trend alert rule work?</span><span style="color:var(--gold);">▾</span></summary>
+            <p>A topic is flagged only when daily volume reaches at least 2× the previous 7-day average, is seen in a second independent source, and is confirmed by the field team. Aggregated counts update daily between 7 and 8 AM IST.</p>
+          </details>
+          <details class="faq-item">
+            <summary><span>How do campaigns stay compliant with ECI &amp; MCMC rules?</span><span style="color:var(--gold);">▾</span></summary>
+            <p>All paid political ads go through Election Commission MCMC pre-certification before release. Any AI-generated visual or voice carries a visible label. Only real, disclosed accounts are used — never bots, fake profiles, or scraped voter lists.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -1292,6 +1509,7 @@
         }
       ];
 
+      const SEAT_SHARES_2022 = {"1":[22.8,36.5,6.22,32.89,0.55],"2":[36.79,35.91,0.0,21.29,3.69],"3":[27.88,31.36,0.0,38.23,0.96],"4":[23.9,35.43,29.49,7.95,1.94],"5":[36.03,36.85,0.0,14.82,11.19],"6":[26.37,36.76,31.35,0.0,3.25],"7":[43.79,21.36,18.32,10.94,2.88],"8":[43.23,19.96,29.45,1.07,3.87],"9":[27.98,36.18,31.85,0.0,2.65],"10":[22.16,36.69,36.36,1.34,1.87],"11":[35.93,27.93,29.46,0.0,2.57],"12":[28.29,35.43,31.29,1.82,1.15],"13":[25.52,21.43,47.0,1.36,2.93],"14":[46.75,26.88,20.59,0.0,2.63],"15":[47.28,15.44,24.25,11.28,0.48],"16":[58.88,21.54,8.82,7.65,1.16],"17":[47.21,30.99,0.0,15.66,4.64],"18":[36.98,30.69,23.47,6.79,0.85],"19":[50.41,21.35,24.27,0.0,1.49],"20":[44.81,20.67,29.19,2.01,0.89],"21":[40.81,20.46,30.34,0.91,4.91],"22":[42.14,18.84,34.38,0.0,2.14],"23":[39.85,22.95,32.2,0.0,2.82],"24":[38.67,27.23,26.72,0.0,3.8],"25":[40.27,25.26,23.77,4.12,3.31],"26":[15.16,41.48,31.21,0.0,8.44],"27":[36.04,43.2,0.0,6.61,8.45],"28":[27.85,12.54,16.27,0.0,38.5],"29":[27.18,29.32,0.0,12.18,24.6],"30":[24.81,34.75,25.89,0.0,5.11],"31":[32.21,27.1,30.06,0.0,3.72],"32":[22.29,39.24,30.07,1.1,4.39],"33":[33.77,30.08,0.0,4.46,27.22],"34":[34.0,30.31,0.0,29.04,3.58],"35":[31.26,31.03,10.33,26.51,0.31],"36":[25.69,37.21,0.0,29.76,4.84],"37":[28.2,32.88,22.06,12.84,1.52],"38":[25.71,35.13,31.07,0.0,5.11],"39":[26.92,20.35,20.35,28.81,2.27],"40":[32.63,26.15,0.0,19.33,17.25],"41":[34.25,30.88,0.0,0.0,18.65],"42":[49.4,32.03,0.0,0.0,10.99],"43":[40.32,29.39,0.0,18.91,9.54],"44":[34.69,41.37,16.88,3.56,1.08],"45":[26.64,23.2,20.95,20.38,3.38],"46":[28.01,28.23,32.67,3.48,5.11],"47":[25.69,5.68,0.0,2.62,30.05],"48":[34.68,27.3,30.71,4.87,1.37],"49":[58.45,25.87,0.0,8.14,4.22],"50":[44.34,26.85,16.53,7.45,2.47],"51":[47.83,42.43,0.0,1.71,4.75],"52":[44.49,14.37,22.95,8.67,4.09],"53":[50.09,27.95,6.25,11.05,1.93],"54":[48.51,14.53,0.0,0.0,12.39],"55":[46.26,20.45,8.76,11.37,9.85],"56":[46.64,14.17,24.9,8.36,3.34],"57":[48.81,15.88,20.96,9.9,3.08],"58":[43.41,17.63,20.11,1.76,6.28],"59":[34.46,25.95,23.4,0.0,6.8],"60":[47.8,22.8,14.18,12.58,1.25],"61":[41.77,14.88,10.72,16.85,11.35],"62":[42.77,27.09,6.83,9.06,12.2],"63":[33.55,27.6,8.41,28.63,1.31],"64":[34.81,28.34,8.67,24.19,3.3],"68":[30.37,31.15,35.25,0.0,1.73],"69":[56.65,32.05,0.0,0.0,7.46],"70":[52.39,16.78,20.52,3.6,4.16],"71":[46.44,19.37,19.07,0.0,10.42],"72":[50.85,13.66,25.28,0.0,6.59],"73":[41.27,26.68,19.77,7.4,2.65],"74":[46.22,25.03,21.56,0.0,4.38],"75":[42.54,26.98,27.41,1.33,0.53],"76":[39.05,23.28,14.31,19.86,1.63],"78":[49.18,4.01,41.57,2.87,0.87],"79":[53.21,5.1,35.21,3.15,1.08],"80":[43.73,20.15,9.5,24.54,0.45],"82":[41.26,15.94,12.48,27.83,1.39],"83":[49.31,7.54,40.84,0.83,0.98],"84":[27.25,35.74,34.8,0.0,0.62],"85":[55.96,12.77,26.84,0.0,0.85],"86":[51.37,9.62,28.35,7.16,1.32],"87":[41.41,25.75,28.41,1.88,1.21],"88":[44.13,26.87,24.17,0.0,2.13],"89":[52.19,16.8,23.78,0.0,2.72],"90":[41.48,20.82,33.79,0.0,1.88],"91":[57.89,13.96,24.0,1.57,1.72],"92":[57.62,18.25,14.97,7.9,0.28],"94":[37.33,20.39,25.65,3.35,9.67],"95":[46.83,11.16,17.33,2.54,20.85],"96":[57.93,21.26,15.74,0.0,2.37],"98":[55.36,13.48,22.94,0.0,4.17],"100":[57.28,7.26,22.17,0.0,6.24],"101":[61.88,12.74,8.3,0.0,7.41],"102":[51.42,21.23,17.03,0.0,6.91],"104":[46.85,15.3,0.0,0.0,20.38],"105":[52.61,35.31,6.72,0.0,3.0],"106":[34.44,13.09,20.17,0.0,29.77],"108":[51.96,26.67,7.28,9.56,3.1],"109":[58.03,12.91,20.83,4.56,2.13],"111":[40.37,21.05,11.05,23.81,2.46],"112":[35.35,24.39,24.09,13.61,0.57],"113":[48.62,24.02,18.7,4.44,1.3],"114":[51.35,15.55,21.28,0.0,5.64],"116":[50.52,16.01,23.54,0.0,3.45],"65":[40.89,19.46,9.16,28.66,0.79],"66":[50.8,18.52,19.21,7.02,2.1],"67":[50.38,24.25,0.0,0.0,16.35],"77":[49.76,13.48,31.42,0.0,2.11],"81":[33.58,37.71,10.84,16.27,0.68],"97":[49.83,22.64,20.87,1.34,1.54],"99":[43.93,14.96,8.81,0.0,24.53],"103":[49.59,12.9,20.8,6.98,7.59],"107":[64.57,20.87,5.5,1.2,4.53],"115":[46.83,9.61,11.52,0.0,27.49],"117":[60.02,8.34,22.17,0.0,4.39],"110":[52.32,16.06,13.56,0.0,8.06],"93":[52.73,19.36,25.05,0.0,0.97]};
       const SEATS_117 = [[1,"Sujanpur","Congress",3.61,36.5,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS191.htm?ac=1","BJP","BJP","Majha","Pathankot"],[2,"Bhoa","AAP",0.88,35.91,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS192.htm?ac=2","Congress","BJP","Majha","Pathankot"],[3,"Pathankot","BJP",6.88,31.36,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS193.htm?ac=3","Congress","BJP","Majha","Pathankot"],[4,"Gurdaspur","Congress",5.94,35.43,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS194.htm?ac=4","Congress","Congress","Majha","Gurdaspur"],[5,"Dina Nagar","Congress",0.81,36.85,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS195.htm?ac=5","Congress","Congress","Majha","Gurdaspur"],[6,"Qadian","Congress",5.42,36.76,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS196.htm?ac=6","Congress","Congress","Majha","Gurdaspur"],[7,"Batala","AAP",22.44,21.36,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS197.htm?ac=7","SAD","Congress","Majha","Gurdaspur"],[8,"Sri Hargobindpur","AAP",13.78,19.96,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS198.htm?ac=8","Congress","Congress","Majha","Gurdaspur"],[9,"Fatehgarh Churian","Congress",4.33,36.18,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS199.htm?ac=9","Congress","Congress","Majha","Gurdaspur"],[10,"Dera Baba Nanak","Congress",0.33,36.69,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1910.htm?ac=10","Congress","Congress","Majha","Gurdaspur"],[11,"Ajnala","AAP",6.47,27.93,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1911.htm?ac=11","Congress","AAP","Majha","Amritsar"],[12,"Raja Sansi","Congress",4.14,35.43,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1912.htm?ac=12","Congress","Congress","Majha","Amritsar"],[13,"Majitha","SAD",21.48,21.43,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1913.htm?ac=13","SAD","SAD","Majha","Amritsar"],[14,"Jandiala","AAP",19.87,26.88,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1914.htm?ac=14","Congress","IND","Majha","Amritsar"],[15,"Amritsar North","AAP",23.03,15.44,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1915.htm?ac=15","Congress","BJP","Majha","Amritsar"],[16,"Amritsar West","AAP",37.33,21.54,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1916.htm?ac=16","Congress","Congress","Majha","Amritsar"],[17,"Amritsar Central","AAP",16.21,30.99,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1917.htm?ac=17","Congress","BJP","Majha","Amritsar"],[18,"Amritsar East","AAP",6.29,30.69,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1918.htm?ac=18","Congress","BJP","Majha","Amritsar"],[19,"Amritsar South","AAP",26.13,21.35,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1919.htm?ac=19","Congress","AAP","Majha","Amritsar"],[20,"Attari","AAP",15.61,20.67,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1920.htm?ac=20","Congress","Congress","Majha","Amritsar"],[21,"Tarn Taran","AAP",10.48,20.46,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1921.htm?ac=21","Congress","IND","Majha","Tarn Taran"],[22,"Khem Karan","AAP",7.76,18.84,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1922.htm?ac=22","Congress","IND","Majha","Tarn Taran"],[23,"Patti","AAP",7.65,22.95,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1923.htm?ac=23","Congress","IND","Majha","Tarn Taran"],[24,"Khadoor Sahib","AAP",11.44,27.23,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1924.htm?ac=24","Congress","IND","Majha","Tarn Taran"],[25,"Baba Bakala","AAP",15.0,25.26,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1925.htm?ac=25","Congress","IND","Majha","Amritsar"],[26,"Bholath","Congress",10.27,41.48,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1926.htm?ac=26","AAP","AAP","Doaba","Kapurthala"],[27,"Kapurthala","Congress",7.16,43.2,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1927.htm?ac=27","Congress","Congress","Doaba","Kapurthala"],[28,"Sultanpur Lodhi","IND",10.65,12.54,4,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1928.htm?ac=28","Congress","IND","Doaba","Kapurthala"],[29,"Phagwara","Congress",2.14,29.32,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1929.htm?ac=29","BJP","AAP","Doaba","Kapurthala"],[30,"Phillaur","Congress",8.85,34.75,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1930.htm?ac=30","SAD","Congress","Doaba","Jalandhar"],[31,"Nakodar","AAP",2.16,27.1,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1931.htm?ac=31","SAD","Congress","Doaba","Jalandhar"],[32,"Shahkot","Congress",9.18,39.24,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1932.htm?ac=32","SAD","Congress","Doaba","Jalandhar"],[33,"Kartarpur","AAP",3.69,30.08,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1933.htm?ac=33","Congress","Congress","Doaba","Jalandhar"],[34,"Jalandhar West","AAP",3.69,30.31,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1934.htm?ac=34","Congress","Congress","Doaba","Jalandhar"],[35,"Jalandhar Central","AAP",0.23,31.03,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1935.htm?ac=35","Congress","BJP","Doaba","Jalandhar"],[36,"Jalandhar North","Congress",7.46,37.21,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1936.htm?ac=36","Congress","BJP","Doaba","Jalandhar"],[37,"Jalandhar Cantt.","Congress",4.68,32.88,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1937.htm?ac=37","Congress","Congress","Doaba","Jalandhar"],[38,"Adampur","Congress",4.06,35.13,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1938.htm?ac=38","SAD","Congress","Doaba","Jalandhar"],[39,"Mukerian","BJP",1.89,20.35,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1939.htm?ac=39","Congress","BJP","Doaba","Hoshiarpur"],[40,"Dasuya","AAP",6.47,26.15,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1940.htm?ac=40","Congress","BJP","Doaba","Hoshiarpur"],[41,"Urmar","AAP",3.37,30.88,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1941.htm?ac=41","Congress","Congress","Doaba","Hoshiarpur"],[42,"Sham Chaurasi","AAP",17.37,32.03,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1942.htm?ac=42","Congress","AAP","Doaba","Hoshiarpur"],[43,"Hoshiarpur","AAP",10.93,29.39,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1943.htm?ac=43","Congress","BJP","Doaba","Hoshiarpur"],[44,"Chabbewal","Congress",6.68,41.37,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1944.htm?ac=44","Congress","AAP","Doaba","Hoshiarpur"],[45,"Garhshankar","AAP",3.44,23.2,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1945.htm?ac=45","AAP","AAP","Doaba","Hoshiarpur"],[46,"Banga","SAD",4.43,28.23,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1946.htm?ac=46","SAD","AAP","Doaba","Nawanshahr"],[47,"Nawan Shahr","BSP",4.36,5.68,4,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1947.htm?ac=47","Congress","AAP","Doaba","Nawanshahr"],[48,"Balachaur","AAP",3.97,27.3,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1948.htm?ac=48","Congress","Congress","Doaba","Nawanshahr"],[49,"Anandpur Sahib","AAP",32.58,25.87,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1949.htm?ac=49","Congress","AAP","Malwa","Rup Nagar"],[50,"Rupnagar","AAP",17.49,26.85,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1950.htm?ac=50","AAP","AAP","Malwa","Rup Nagar"],[51,"Chamkaur Sahib","AAP",5.41,42.43,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1951.htm?ac=51","Congress","Congress","Malwa","Rup Nagar"],[52,"Kharar","AAP",21.53,14.37,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1952.htm?ac=52","AAP","Congress","Malwa","S.A.S. Nagar"],[53,"S.A.S. Nagar","AAP",22.14,27.95,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1953.htm?ac=53","Congress","Congress","Malwa","S.A.S. Nagar"],[54,"Bassi Pathana","AAP",33.98,14.53,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1954.htm?ac=54","Congress","AAP","Malwa","Fatehgarh Sahib"],[55,"Fatehgarh Sahib","AAP",25.81,20.45,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1955.htm?ac=55","Congress","AAP","Malwa","Fatehgarh Sahib"],[56,"Amloh","AAP",21.74,14.17,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1956.htm?ac=56","Congress","Congress","Malwa","Fatehgarh Sahib"],[57,"Khanna","AAP",27.85,15.88,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1957.htm?ac=57","Congress","AAP","Malwa","Ludhiana"],[58,"Samrala","AAP",23.3,17.63,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1958.htm?ac=58","Congress","Congress","Malwa","Ludhiana"],[59,"Sahnewal","AAP",8.51,25.95,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1959.htm?ac=59","SAD","Congress","Malwa","Ludhiana"],[60,"Ludhiana East","AAP",25.0,22.8,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1960.htm?ac=60","Congress","BJP","Malwa","Ludhiana"],[61,"Ludhiana South","AAP",24.92,14.88,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1961.htm?ac=61","LIP","BJP","Malwa","Ludhiana"],[62,"Atam Nagar","AAP",15.68,27.09,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1962.htm?ac=62","LIP","Congress","Malwa","Ludhiana"],[63,"Ludhiana Central","AAP",4.92,27.6,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1963.htm?ac=63","Congress","BJP","Malwa","Ludhiana"],[64,"Ludhiana West","AAP",6.47,28.34,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1964.htm?ac=64","Congress","BJP","Malwa","Ludhiana"],[65,"Ludhiana North","AAP",12.23,19.46,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1965.htm?ac=65","Congress","BJP","Malwa","Ludhiana"],[66,"Gill","AAP",31.59,18.52,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1966.htm?ac=66","Congress","Congress","Malwa","Ludhiana"],[67,"Payal","AAP",26.14,24.25,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1967.htm?ac=67","Congress","Congress","Malwa","Ludhiana"],[68,"Dakha","SAD",4.1,31.15,2,"Battleground (2nd, <=10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1968.htm?ac=68","AAP","Congress","Malwa","Ludhiana"],[69,"Raikot","AAP",24.6,32.05,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1969.htm?ac=69","AAP","Congress","Malwa","Ludhiana"],[70,"Jagraon","AAP",31.87,16.78,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1970.htm?ac=70","AAP","Congress","Malwa","Ludhiana"],[71,"Nihal Singhwala","AAP",27.07,19.37,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1971.htm?ac=71","AAP","IND","Malwa","Moga"],[72,"Bhagha Purana","AAP",25.56,13.66,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1972.htm?ac=72","Congress","IND","Malwa","Moga"],[73,"Moga","AAP",14.59,26.68,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1973.htm?ac=73","Congress","IND","Malwa","Moga"],[74,"Dharamkot","AAP",21.19,25.03,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1974.htm?ac=74","Congress","IND","Malwa","Moga"],[75,"Zira","AAP",15.13,26.98,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1975.htm?ac=75","Congress","IND","Malwa","Firozpur"],[76,"Firozpur City","AAP",15.78,23.28,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1976.htm?ac=76","Congress","BJP","Malwa","Firozpur"],[77,"Firozpur Rural","AAP",18.34,13.48,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1977.htm?ac=77","Congress","SAD","Malwa","Firozpur"],[78,"Guru Har Sahai","AAP",7.61,4.01,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1978.htm?ac=78","Congress","SAD","Malwa","Firozpur"],[79,"Jalalabad","AAP",17.99,5.1,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1979.htm?ac=79","SAD","Congress","Malwa","Fazilka"],[80,"Fazilka","AAP",19.19,20.15,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1980.htm?ac=80","Congress","Congress","Malwa","Fazilka"],[81,"Abohar","Congress",4.13,37.71,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1981.htm?ac=81","BJP","BJP","Malwa","Fazilka"],[82,"Balluana","AAP",13.43,15.94,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1982.htm?ac=82","Congress","BJP","Malwa","Fazilka"],[83,"Lambi","AAP",8.47,7.54,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1983.htm?ac=83","SAD","SAD","Malwa","Muktsar"],[84,"Gidderbaha","Congress",0.95,35.74,1,"Defend (Won 2022)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1984.htm?ac=84","Congress","IND","Malwa","Muktsar"],[85,"Malout","AAP",29.12,12.77,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1985.htm?ac=85","Congress","SAD","Malwa","Muktsar"],[86,"Muktsar","AAP",23.02,9.62,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1986.htm?ac=86","SAD","AAP","Malwa","Muktsar"],[87,"Faridkot","AAP",13.01,25.75,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1987.htm?ac=87","Congress","AAP","Malwa","Faridkot"],[88,"Kotkapura","AAP",17.27,26.87,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1988.htm?ac=88","AAP","AAP","Malwa","Faridkot"],[89,"Jaitu","AAP",28.41,16.8,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1989.htm?ac=89","AAP","IND","Malwa","Faridkot"],[90,"Rampura Phul","AAP",7.69,20.82,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1990.htm?ac=90","Congress","IND","Malwa","Bathinda"],[91,"Bhucho Mandi","AAP",33.89,13.96,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1991.htm?ac=91","Congress","SAD","Malwa","Bathinda"],[92,"Bathinda Urban","AAP",39.37,18.25,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1992.htm?ac=92","Congress","BJP","Malwa","Bathinda"],[93,"Bathinda Rural","AAP",27.68,19.36,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1993.htm?ac=93","AAP","SAD","Malwa","Bathinda"],[94,"Talwandi Sabo","AAP",11.68,20.39,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1994.htm?ac=94","AAP","SAD","Malwa","Bathinda"],[95,"Maur","AAP",25.98,11.16,4,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1995.htm?ac=95","AAP","AAP","Malwa","Bathinda"],[96,"Mansa","AAP",36.68,21.26,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1996.htm?ac=96","AAP","AAP","Malwa","Mansa"],[97,"Sardulgarh","AAP",27.19,22.64,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1997.htm?ac=97","SAD","AAP","Malwa","Mansa"],[98,"Budhlada","AAP",32.41,13.48,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1998.htm?ac=98","AAP","SAD","Malwa","Mansa"],[99,"Lehra","AAP",19.4,14.96,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS1999.htm?ac=99","SAD","AAP","Malwa","Sangrur"],[100,"Dirba","AAP",35.11,7.26,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19100.htm?ac=100","AAP","AAP","Malwa","Sangrur"],[101,"Sunam","AAP",49.14,12.74,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19101.htm?ac=101","AAP","AAP","Malwa","Sangrur"],[102,"Bhadaur","AAP",30.19,21.23,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19102.htm?ac=102","AAP","AAP","Malwa","Barnala"],[103,"Barnala","AAP",28.79,12.9,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19103.htm?ac=103","AAP","AAP","Malwa","Barnala"],[104,"Mehal Kalan","AAP",26.47,15.3,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19104.htm?ac=104","AAP","AAP","Malwa","Barnala"],[105,"Malerkotla","AAP",17.3,35.31,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19105.htm?ac=105","Congress","Congress","Malwa","Sangrur"],[106,"Amargarh","AAP",4.67,13.09,4,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19106.htm?ac=106","Congress","AAP","Malwa","Sangrur"],[107,"Dhuri","AAP",43.7,20.87,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19107.htm?ac=107","Congress","AAP","Malwa","Sangrur"],[108,"Sangrur","AAP",25.29,26.67,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19108.htm?ac=108","Congress","AAP","Malwa","Sangrur"],[109,"Nabha","AAP",37.2,12.91,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19109.htm?ac=109","Congress","Congress","Malwa","Patiala"],[110,"Patiala Rural","AAP",36.26,16.06,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19110.htm?ac=110","Congress","AAP","Malwa","Patiala"],[111,"Rajpura","AAP",16.56,21.05,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19111.htm?ac=111","Congress","BJP","Malwa","Patiala"],[112,"Dera Bassi","AAP",10.96,24.39,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19112.htm?ac=112","SAD","BJP","Malwa","S.A.S. Nagar"],[113,"Ghanaur","AAP",24.6,24.02,2,"Target (2nd, >10% gap)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19113.htm?ac=113","Congress","Congress","Malwa","Patiala"],[114,"Sanour","AAP",30.06,15.55,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19114.htm?ac=114","SAD","AAP","Malwa","Patiala"],[115,"Patiala","AAP",19.35,9.61,4,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19115.htm?ac=115","Congress","BJP","Malwa","Patiala"],[116,"Samana","AAP",26.97,16.01,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19116.htm?ac=116","Congress","AAP","Malwa","Patiala"],[117,"Shutrana","AAP",37.85,8.34,3,"Rebuild (3rd or lower)","https://results.eci.gov.in/ResultAcGenMar2022/ConstituencywiseS19117.htm?ac=117","Congress","AAP","Malwa","Patiala"]];
 
       const GLOSSARY = [
@@ -2118,7 +2336,9 @@
             return;
           }
           rows.forEach(s => {
-            const tr = el("tr");
+            const tr = el("tr", { class: "seat-row-click", tabindex: "0", role: "button", "aria-label": "Open snapshot for " + s[1] });
+            tr.addEventListener("click", ev => { if (ev.target.tagName !== "A") openSeatModal(s); });
+            tr.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openSeatModal(s); } });
             tr.appendChild(el("td", { class: "num" }, s[0]));
             tr.appendChild(el("td", { style: "color:var(--ink);font-weight:500;" }, s[1]));
             tr.appendChild(el("td", { style: "color:var(--subtle);" }, s[10] || "—"));
@@ -2218,8 +2438,171 @@
       initIssues();
       initTrends();
       initStrategy();
+      function openSeatModal(s) {
+        const modal = document.getElementById("seat-modal");
+        document.getElementById("modal-seat-kicker").textContent = "AC " + s[0] + " · " + (s[10] || "Punjab") + (s[11] ? " · " + s[11] : "");
+        document.getElementById("modal-seat-title").textContent = s[1];
+        const badges = document.getElementById("modal-badges");
+        clearNode(badges);
+        badges.appendChild(el("span", { class: "pill" }, "2017: " + s[8]));
+        badges.appendChild(el("span", { class: "pill pill-ok" }, "2022: " + s[2]));
+        badges.appendChild(el("span", { class: "pill pill-gold" }, "2024 Lead: " + s[9]));
+        document.getElementById("modal-meta").textContent =
+          "2022 Margin: " + Number(s[3]).toFixed(2) + "% · Congress 2022: " + Number(s[4]).toFixed(2) + "% (Rank " + (s[5] || "—") + ") · Tier: " + s[6];
+        const bars = document.getElementById("modal-bars");
+        clearNode(bars);
+        const sh = SEAT_SHARES_2022[String(s[0])] || [0,0,0,0,0];
+        [["AAP", sh[0], "#8db6e6"], ["Congress", sh[1], "#efd092"], ["SAD", sh[2], "#78c9a3"], ["BJP", sh[3], "#f0b35e"], ["Top Other", sh[4], "#8da0b6"]].forEach(row => {
+          const d = el("div", { class: "share-bar-mini" });
+          d.appendChild(el("span", { style: "color:var(--muted);" }, row[0]));
+          const tr = el("div", { class: "share-track" });
+          tr.appendChild(el("div", { class: "share-fill", style: "width:" + Math.min(100, row[1] * 1.45).toFixed(1) + "%;background:" + row[2] + ";" }));
+          d.appendChild(tr);
+          d.appendChild(el("span", { style: "text-align:right;font-variant-numeric:tabular-nums;" }, Number(row[1]).toFixed(1) + "%"));
+          bars.appendChild(d);
+        });
+        const waText = "Punjab AC " + s[0] + " " + s[1] + " (" + s[10] + "): 2017 " + s[8] + " → 2022 " + s[2] + " (" + Number(s[3]).toFixed(2) + "% margin) → 2024 Lead " + s[9] + ". https://shiwriti.github.io/punjab.html#seats-117";
+        document.getElementById("modal-wa-link").href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(waText);
+        document.getElementById("modal-eci-link").href = s[7] || "#";
+        modal.classList.remove("hidden");
+        document.getElementById("modal-close").focus();
+      }
+
+      function initSeatModal() {
+        const modal = document.getElementById("seat-modal");
+        const close = () => modal.classList.add("hidden");
+        document.getElementById("modal-close").addEventListener("click", close);
+        modal.addEventListener("click", ev => { if (ev.target === modal) close(); });
+        document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !modal.classList.contains("hidden")) close(); });
+      }
+
+      function initRegionMap() {
+        const regSel = document.getElementById("seat-region-filter");
+        const readout = document.getElementById("region-map-readout");
+        const info = {
+          "": "Showing all 117 seats. Tap Majha, Doaba, or Malwa — or click any table row for a Seat Snapshot card.",
+          "Majha": "Majha (25 seats) — 2024 leads: INC 10 · BJP 6 · IND 6 · AAP 2 · SAD 1.",
+          "Doaba": "Doaba (23 seats) — 2024 leads: INC 10 · AAP 7 · BJP 5 · IND 1.",
+          "Malwa": "Malwa (69 seats) — 2024 leads: AAP 24 · INC 17 · BJP 12 · IND 8 · SAD 8."
+        };
+        function selectRegion(r) {
+          regSel.value = r;
+          regSel.dispatchEvent(new Event("change"));
+          readout.textContent = info[r] || info[""];
+          document.querySelectorAll(".region-shape").forEach(el => el.classList.toggle("selected", el.getAttribute("data-region") === r));
+          ["", "Majha", "Doaba", "Malwa"].forEach(k => {
+            const btn = document.getElementById("map-btn-" + (k || "all"));
+            if (btn) btn.setAttribute("aria-pressed", k === r ? "true" : "false");
+          });
+        }
+        document.querySelectorAll(".region-shape").forEach(sh => {
+          const r = sh.getAttribute("data-region");
+          sh.addEventListener("click", () => selectRegion(r));
+          sh.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectRegion(r); } });
+        });
+        ["", "Majha", "Doaba", "Malwa"].forEach(k => {
+          const btn = document.getElementById("map-btn-" + (k || "all"));
+          if (btn) btn.addEventListener("click", () => selectRegion(k));
+        });
+        regSel.addEventListener("change", () => {
+          const r = regSel.value;
+          readout.textContent = info[r] || info[""];
+          document.querySelectorAll(".region-shape").forEach(el => el.classList.toggle("selected", el.getAttribute("data-region") === r));
+          ["", "Majha", "Doaba", "Malwa"].forEach(k => {
+            const btn = document.getElementById("map-btn-" + (k || "all"));
+            if (btn) btn.setAttribute("aria-pressed", k === r ? "true" : "false");
+          });
+        });
+      }
+
+      function initSwingometer() {
+        const sAap = document.getElementById("sw-aap");
+        const sInc = document.getElementById("sw-inc");
+        const sSad = document.getElementById("sw-sad");
+        const sBjp = document.getElementById("sw-bjp");
+        const sPool = document.getElementById("sw-pool");
+        const sXfer = document.getElementById("sw-xfer");
+        const bar = document.getElementById("swing-bar");
+        const pills = document.getElementById("swing-counts");
+        const note = document.getElementById("swing-flips-note");
+
+        function update() {
+          const dA = Number(sAap.value), dI = Number(sInc.value), dS = Number(sSad.value), dB = Number(sBjp.value);
+          const pool = sPool.checked;
+          sXfer.disabled = !pool;
+          const xfer = Number(sXfer.value) / 100;
+          const fmt = v => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+          document.getElementById("lbl-sw-aap").textContent = fmt(dA);
+          document.getElementById("lbl-sw-inc").textContent = fmt(dI);
+          document.getElementById("lbl-sw-sad").textContent = fmt(dS);
+          document.getElementById("lbl-sw-bjp").textContent = fmt(dB);
+          document.getElementById("lbl-sw-xfer").textContent = Math.round(xfer * 100) + "%";
+
+          const wins = { AAP: 0, INC: 0, SAD: 0, BJP: 0, OTH: 0 };
+          let flips = 0;
+          SEATS_117.forEach(s => {
+            const ac = String(s[0]);
+            const sh = SEAT_SHARES_2022[ac];
+            if (!sh) return;
+            let aap = Math.max(0, sh[0] + dA);
+            let inc = Math.max(0, sh[1] + dI);
+            let sad = Math.max(0, sh[2] + dS);
+            let bjp = Math.max(0, sh[3] + dB);
+            const oth = Math.max(0, sh[4]);
+
+            if (pool) {
+              // Stronger of SAD/BJP in each seat receives xfer% of the partner vote
+              if (sad >= bjp) { sad = sad + bjp * xfer; bjp = 0; }
+              else { bjp = bjp + sad * xfer; sad = 0; }
+            }
+            const cands = [["AAP", aap], ["INC", inc], ["SAD", sad], ["BJP", bjp], ["OTH", oth]];
+            cands.sort((a, b) => b[1] - a[1]);
+            const w = cands[0][0];
+            wins[w]++;
+            const baseW = s[2] === "Congress" ? "INC" : (s[2] === "AAP" || s[2] === "SAD" || s[2] === "BJP" ? s[2] : "OTH");
+            if (w !== baseW) flips++;
+          });
+
+          const colors = [
+            ["AAP", "#8db6e6", "AAP"],
+            ["INC", "#efd092", "Congress"],
+            ["SAD", "#78c9a3", "SAD"],
+            ["BJP", "#f0b35e", "BJP"],
+            ["OTH", "#8da0b6", "Others"]
+          ];
+          clearNode(bar);
+          clearNode(pills);
+          colors.forEach(([k, col, lbl]) => {
+            const n = wins[k];
+            if (n > 0) {
+              const seg = el("div", { class: "maj-seg", style: "width:" + (n * 100 / 117).toFixed(2) + "%;background:" + col + ";" }, n >= 7 ? String(n) : "");
+              seg.setAttribute("title", lbl + ": " + n + " seats");
+              bar.appendChild(seg);
+            }
+            pills.appendChild(el("span", { class: "pill", style: "border-color:" + col + ";color:" + col + ";" }, lbl + ": " + n));
+          });
+          note.textContent = flips === 0
+            ? "Matches the verified 2022 ECI Assembly result (AAP 92 · Congress 18 · SAD 3 · BJP 2 · Others 2). Move any slider to test hypothetical shifts."
+            : flips + " seat" + (flips === 1 ? "" : "s") + " would flip vs 2022 under this illustrative scenario (not a prediction).";
+        }
+
+        [sAap, sInc, sSad, sBjp, sPool, sXfer].forEach(c => {
+          c.addEventListener("input", update);
+          c.addEventListener("change", update);
+        });
+        document.getElementById("sw-reset").addEventListener("click", () => {
+          sAap.value = "0"; sInc.value = "0"; sSad.value = "0"; sBjp.value = "0";
+          sPool.checked = false; sXfer.value = "70";
+          update();
+        });
+        update();
+      }
+
       initTranslate();
       initSeats117();
+      initSeatModal();
+      initRegionMap();
+      initSwingometer();
     })();
   </script>
   <nav class="mobile-bar" aria-label="Quick mobile navigation">
@@ -2228,5 +2611,24 @@
     <a href="#print-samples">Samples</a>
     <a class="mobile-wa" href="https://api.whatsapp.com/send?text=Punjab%202027%20Election%20Briefing%20%E2%80%94%20https%3A%2F%2Fshiwriti.github.io%2Fpunjab.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   </nav>
+  <div class="modal-backdrop hidden" id="seat-modal" role="dialog" aria-modal="true" aria-labelledby="modal-seat-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <span class="kicker" id="modal-seat-kicker" style="margin-bottom:4px;">AC —</span>
+          <h3 id="modal-seat-title" style="font-size:24px;color:var(--ink);">Constituency</h3>
+        </div>
+        <button type="button" class="btn" id="modal-close" aria-label="Close seat snapshot">✕</button>
+      </div>
+      <div class="summary-pills" id="modal-badges" style="margin-bottom:14px;"></div>
+      <div class="strategy-evidence" id="modal-meta" style="margin-bottom:14px;"></div>
+      <h4 style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">2022 ECI vote share breakdown</h4>
+      <div id="modal-bars"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+        <a class="wa-btn" id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer">Share seat on WhatsApp ↗</a>
+        <a class="btn" id="modal-eci-link" href="#" target="_blank" rel="noopener noreferrer">Official ECI page ↗</a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
