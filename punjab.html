@@ -1231,8 +1231,10 @@
 
         <div class="card">
           <div class="maj-bar-wrap">
-            <div class="maj-bar" id="swing-bar" role="img" aria-label="Projected 117-seat split bar"></div>
-            <div class="maj-line" aria-hidden="true"></div>
+            <div style="position:relative;">
+              <div class="maj-bar" id="swing-bar" role="img" aria-label="Projected 117-seat split bar"></div>
+              <div class="maj-line" aria-hidden="true"></div>
+            </div>
             <div class="maj-line-lbl">59 seats needed for majority (out of 117)</div>
           </div>
           <div class="summary-pills" id="swing-counts" style="justify-content:center;margin-bottom:10px;"></div>
@@ -1356,6 +1358,25 @@
     </div>
   </footer>
 
+  <div class="modal-backdrop hidden" id="seat-modal" role="dialog" aria-modal="true" aria-labelledby="modal-seat-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <span class="kicker" id="modal-seat-kicker" style="margin-bottom:4px;">AC —</span>
+          <h3 id="modal-seat-title" style="font-size:24px;color:var(--ink);">Constituency</h3>
+        </div>
+        <button type="button" class="btn" id="modal-close" aria-label="Close seat snapshot">✕</button>
+      </div>
+      <div class="summary-pills" id="modal-badges" style="margin-bottom:14px;"></div>
+      <div class="strategy-evidence" id="modal-meta" style="margin-bottom:14px;"></div>
+      <h4 style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">2022 ECI vote share breakdown</h4>
+      <div id="modal-bars"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+        <a class="wa-btn" id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer">Share seat on WhatsApp ↗</a>
+        <a class="btn" id="modal-eci-link" href="#" target="_blank" rel="noopener noreferrer">Official ECI page ↗</a>
+      </div>
+    </div>
+  </div>
   <script>
     (function () {
       'use strict';
@@ -2669,24 +2690,5 @@
     <a href="#print-samples">Samples</a>
     <a class="mobile-wa" href="https://api.whatsapp.com/send?text=Punjab%202027%20Election%20Briefing%20%E2%80%94%20https%3A%2F%2Fshiwriti.github.io%2Fpunjab.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   </nav>
-  <div class="modal-backdrop hidden" id="seat-modal" role="dialog" aria-modal="true" aria-labelledby="modal-seat-title">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
-        <div>
-          <span class="kicker" id="modal-seat-kicker" style="margin-bottom:4px;">AC —</span>
-          <h3 id="modal-seat-title" style="font-size:24px;color:var(--ink);">Constituency</h3>
-        </div>
-        <button type="button" class="btn" id="modal-close" aria-label="Close seat snapshot">✕</button>
-      </div>
-      <div class="summary-pills" id="modal-badges" style="margin-bottom:14px;"></div>
-      <div class="strategy-evidence" id="modal-meta" style="margin-bottom:14px;"></div>
-      <h4 style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">2022 ECI vote share breakdown</h4>
-      <div id="modal-bars"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-        <a class="wa-btn" id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer">Share seat on WhatsApp ↗</a>
-        <a class="btn" id="modal-eci-link" href="#" target="_blank" rel="noopener noreferrer">Official ECI page ↗</a>
-      </div>
-    </div>
-  </div>
 </body>
 </html>
