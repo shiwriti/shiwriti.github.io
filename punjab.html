@@ -6,6 +6,17 @@
   <title>SHIWRITI | Punjab 2027 Election Intelligence (Public Demo)</title>
   <meta name="description" content="Public demo of SHIWRITI Punjab 2027 election intelligence: past results, poll issues, daily news trends, neutral strategy workflow, and Punjabi-English-Hindi glossary.">
   <meta name="theme-color" content="#0c1725">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SHIWRITI">
+  <meta property="og:title" content="Punjab 2027 | Election Intelligence &amp; Briefing — SHIWRITI">
+  <meta property="og:description" content="Past results, Aug vs Nov 2026 polls, daily news &amp; YouTube trends, 117-seat 2017/2022/2024 explorer, Punjabi glossary &amp; campaign samples.">
+  <meta property="og:url" content="https://shiwriti.github.io/punjab.html">
+  <meta property="og:image" content="https://shiwriti.github.io/assets/punjab/poster-pa.jpg">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Punjab 2027 | Election Intelligence — SHIWRITI">
+  <meta name="twitter:description" content="117-seat explorer (2017, 2022, 2024), daily news &amp; YouTube trends, and Punjabi political glossary.">
+  <meta name="twitter:image" content="https://shiwriti.github.io/assets/punjab/poster-pa.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230c1725%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2246%22%20fill%3D%22%23efd092%22%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -380,6 +391,44 @@
     .seats-scroll { max-height: 520px; overflow-y: auto; }
     @media (max-width: 720px) { .filters-bar { grid-template-columns: 1fr; } .medium-row { grid-template-columns: 1fr; gap: 2px; } }
 
+        .wa-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 6px;
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      background: rgba(37, 211, 102, 0.12); color: #8ff0b3;
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .wa-btn:hover { background: rgba(37, 211, 102, 0.22); border-color: #25d366; color: #ffffff; }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { color: #ffe2a9; }
+    th.sortable::after { content: " ↕"; opacity: 0.45; font-size: 10px; }
+    th.sortable.sort-asc::after { content: " ↑"; opacity: 1; }
+    th.sortable.sort-desc::after { content: " ↓"; opacity: 1; }
+    .mobile-bar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      background: rgba(12, 23, 37, 0.97); border-top: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .mobile-bar a {
+      display: flex; align-items: center; justify-content: center; min-height: 40px;
+      border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--muted);
+      border: 1px solid transparent; text-align: center;
+    }
+    .mobile-bar a.mobile-wa { color: #8ff0b3; border-color: rgba(37, 211, 102, 0.4); background: rgba(37, 211, 102, 0.1); }
+    .mobile-bar a:hover, .mobile-bar a:focus-visible { color: var(--gold); border-color: var(--gold-line); }
+    @media (max-width: 720px) {
+      .mobile-bar { display: grid; }
+      body { padding-bottom: 66px; }
+    }
+    .exec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .exec-grid > * { min-width: 0; }
+    .mini-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+    .mini-list li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(52,64,78,0.55); }
+    .mini-list li:last-child { border-bottom: none; }
+    @media (max-width: 900px) { .exec-grid { grid-template-columns: 1fr; } }
+
     /* Footer */
     .site-footer {
       padding: 34px 0 46px;
@@ -418,11 +467,9 @@
         </span>
       </a>
       <nav class="nav" aria-label="Page sections">
-        <a href="#past-elections">Past elections</a>
-        <a href="#issues">Issues</a>
-        <a href="#news-trends">News trends</a>
+        <a href="#past-elections">Elections</a>
+        <a href="#news-trends">Trends</a>
         <a href="#strategy">Strategy</a>
-        <a href="#translate">Translate</a>
         <a href="#print-samples">Samples</a>
         <a href="#seats-117">117 Seats</a>
         <a href="index.html" class="back-link">← Main site</a>
@@ -451,6 +498,7 @@
           <a href="#translate">5. Translate glossary</a>
           <a href="#print-samples">6. Print samples</a>
           <a href="#seats-117">7. All 117 seats</a>
+          <a class="wa-btn" href="https://api.whatsapp.com/send?text=Punjab%202027%20Election%20Briefing%20%E2%80%94%20117%20seats%20(2017%2F2022%2F2024)%2C%20daily%20news%20%26%20YouTube%20trends%2C%20and%20Punjabi%20glossary%3A%20https%3A%2F%2Fshiwriti.github.io%2Fpunjab.html" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a>
         </div>
       </div>
     </section>
@@ -839,8 +887,9 @@
         <div class="section-head">
           <div>
             <span class="section-num">Section 6</span>
-            <h2>Print samples: pamphlet &amp; poster (English &amp; Punjabi)</h2>
-            <p>Sample campaign creative drafts featuring the voter-facing slogan <strong class="pa" lang="pa" style="color:var(--gold);">“ਘਰ ਵੱਸੇ, ਜਵਾਨੀ ਵਧੇ, ਪੰਜਾਬ ਹੱਸੇ।”</strong> / <em>“Homes thrive. Youth rise. Punjab smiles.”</em></p>
+            <h2>Campaign Creative Showcase: pamphlet &amp; poster</h2>
+            <p>Voter-facing creative drafts featuring the slogan <strong class="pa" lang="pa" style="color:var(--gold);">“ਘਰ ਵੱਸੇ, ਜਵਾਨੀ ਵਧੇ, ਪੰਜਾਬ ਹੱਸੇ।”</strong> / <em>“Homes thrive. Youth rise. Punjab smiles.”</em></p>
+            <div style="margin-top:10px;"><a class="wa-btn" href="https://api.whatsapp.com/send?text=%E2%80%9C%E0%A8%98%E0%A8%B0%20%E0%A8%B5%E0%A9%B1%E0%A8%B8%E0%A9%87%2C%20%E0%A8%9C%E0%A8%B5%E0%A8%BE%E0%A8%A8%E0%A9%80%20%E0%A8%B5%E0%A8%A7%E0%A9%87%2C%20%E0%A8%AA%E0%A9%B0%E0%A8%9C%E0%A8%BE%E0%A8%AC%20%E0%A8%B9%E0%A9%B1%E0%A8%B8%E0%A9%87%E0%A9%A4%E2%80%9D%20%E2%80%94%20Homes%20thrive.%20Youth%20rise.%20Punjab%20smiles.%20https%3A%2F%2Fshiwriti.github.io%2Fpunjab.html%23print-samples" target="_blank" rel="noopener noreferrer">Share slogan on WhatsApp ↗</a></div>
           </div>
           <span class="pill pill-warn">Sample concept</span>
         </div>
@@ -905,8 +954,44 @@
           <span class="pill pill-gold" id="seats-count-pill">117 of 117 seats</span>
         </div>
 
+        <div class="exec-grid">
+          <div class="card card-accent">
+            <div class="stat-num" style="font-size:26px;">77 → 18 → 37</div>
+            <div class="stat-label">Congress seat trajectory</div>
+            <ul class="mini-list">
+              <li><span>Retained all 3 cycles</span><strong style="color:var(--ok);">8 seats</strong></li>
+              <li><span>Comebacks (lost 2022, led 2024)</span><strong style="color:var(--gold);">26 segments</strong></li>
+              <li><span>Won 2017 &amp; 2022</span><strong style="color:var(--ink);">11 seats</strong></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="stat-label" style="margin-bottom:4px;">2024 Regional lead split (117)</div>
+            <ul class="mini-list">
+              <li><span>Majha (25)</span><span>INC 10 · BJP 6 · IND 6 · AAP 2 · SAD 1</span></li>
+              <li><span>Doaba (23)</span><span>INC 10 · AAP 7 · BJP 5 · IND 1</span></li>
+              <li><span>Malwa (69)</span><span>AAP 24 · INC 17 · BJP 12 · IND 8 · SAD 8</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="stat-label" style="margin-bottom:4px;">Closest 2022 seats (INC 2nd, ≤5%)</div>
+            <ul class="mini-list">
+              <li><span>Jalandhar Central (Doaba)</span><strong style="color:var(--gold);">0.23%</strong></li>
+              <li><span>Bhoa (Majha)</span><strong style="color:var(--gold);">0.88%</strong></li>
+              <li><span>Urmar (Doaba)</span><strong style="color:var(--gold);">3.37%</strong></li>
+              <li><span>Garhshankar (Doaba)</span><strong style="color:var(--gold);">3.44%</strong></li>
+              <li><span>Kartarpur (Doaba)</span><strong style="color:var(--gold);">3.69%</strong></li>
+            </ul>
+          </div>
+        </div>
+
         <div class="card">
-          <div class="summary-pills" id="seats-summary-pills"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="summary-pills" id="seats-summary-pills" style="margin-top:0;"></div>
+            <div class="btn-group">
+              <button type="button" class="btn" id="closest-5-btn" aria-pressed="false">Closest (≤5%)</button>
+              <button type="button" class="btn" id="export-csv-btn">Download CSV ↓</button>
+            </div>
+          </div>
           <div class="filters-bar">
             <input id="seat-search" type="search" placeholder="Search constituency or AC number…" aria-label="Search constituency or AC number">
             <select id="seat-tier-filter" aria-label="Filter by priority tier">
@@ -936,15 +1021,15 @@
             <table>
               <thead>
                 <tr>
-                  <th class="num" scope="col">AC</th>
+                  <th class="num sortable sort-asc" data-sort="0" scope="col">AC</th>
                   <th scope="col">Constituency</th>
                   <th scope="col">Region</th>
                   <th scope="col">2017</th>
                   <th scope="col">2022 Winner</th>
                   <th scope="col">2024 Lead</th>
-                  <th class="num" scope="col">Margin %</th>
-                  <th class="num" scope="col">INC 2022 %</th>
-                  <th class="num" scope="col">INC Rank</th>
+                  <th class="num sortable" data-sort="3" scope="col">Margin %</th>
+                  <th class="num sortable" data-sort="4" scope="col">INC 2022 %</th>
+                  <th class="num sortable" data-sort="5" scope="col">INC Rank</th>
                   <th scope="col">Priority Tier (2022)</th>
                   <th scope="col">Source</th>
                 </tr>
@@ -1941,18 +2026,35 @@
           }
         });
 
-        function renderSeats() {
+        let sortCol = 0;
+        let sortAsc = true;
+        let closestOnly = false;
+        let lastFiltered = [];
+
+        function getFiltered() {
           const q = (searchEl.value || "").trim().toLowerCase();
           const t = tierEl.value;
           const reg = regionEl.value;
           const w = winEl.value;
-          const rows = SEATS_117.filter(s => {
+          const list = SEATS_117.filter(s => {
+            if (closestOnly && !(Number(s[5]) === 2 && Number(s[3]) <= 5.0)) return false;
             if (t && s[6] !== t) return false;
             if (reg && s[10] !== reg) return false;
             if (w && s[2] !== w) return false;
             if (q && s[1].toLowerCase().indexOf(q) === -1 && (s[11] || "").toLowerCase().indexOf(q) === -1 && String(s[0]) !== q) return false;
             return true;
           });
+          list.sort((a, b) => {
+            const av = a[sortCol] === "" ? 999 : Number(a[sortCol]);
+            const bv = b[sortCol] === "" ? 999 : Number(b[sortCol]);
+            return sortAsc ? av - bv : bv - av;
+          });
+          return list;
+        }
+
+        function renderSeats() {
+          const rows = getFiltered();
+          lastFiltered = rows;
           countPill.textContent = rows.length + " of " + SEATS_117.length + " seats";
           clearNode(tbody);
           if (!rows.length) {
@@ -1988,6 +2090,42 @@
             tbody.appendChild(tr);
           });
         }
+
+        const closestBtn = document.getElementById("closest-5-btn");
+        closestBtn.addEventListener("click", () => {
+          closestOnly = !closestOnly;
+          closestBtn.setAttribute("aria-pressed", closestOnly ? "true" : "false");
+          if (closestOnly) { sortCol = 3; sortAsc = true; }
+          renderSeats();
+        });
+
+        document.querySelectorAll("#seats-117 th.sortable").forEach(th => {
+          th.addEventListener("click", () => {
+            const col = Number(th.getAttribute("data-sort"));
+            if (sortCol === col) { sortAsc = !sortAsc; } else { sortCol = col; sortAsc = true; }
+            document.querySelectorAll("#seats-117 th.sortable").forEach(h => h.classList.remove("sort-asc", "sort-desc"));
+            th.classList.add(sortAsc ? "sort-asc" : "sort-desc");
+            renderSeats();
+          });
+        });
+
+        document.getElementById("export-csv-btn").addEventListener("click", () => {
+          const hdr = ["AC No","Constituency","Region","District","2017 Winner","2022 Winner","2024 Lead","2022 Margin %","INC 2022 %","INC Rank","Priority Tier","ECI Source"];
+          const esc = v => String.fromCharCode(34) + String(v === undefined || v === null ? "" : v).split(String.fromCharCode(34)).join(String.fromCharCode(34, 34)) + String.fromCharCode(34);
+          const lines = [hdr.map(esc).join(",")];
+          lastFiltered.forEach(s => {
+            lines.push([s[0], s[1], s[10], s[11], s[8], s[2], s[9], s[3], s[4], s[5], s[6], s[7]].map(esc).join(","));
+          });
+          const blob = new Blob([lines.join(String.fromCharCode(10))], { type: "text/csv;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "punjab_117_seats_filtered.csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
 
         searchEl.addEventListener("input", renderSeats);
         tierEl.addEventListener("change", renderSeats);
@@ -2030,5 +2168,11 @@
       initSeats117();
     })();
   </script>
+  <nav class="mobile-bar" aria-label="Quick mobile navigation">
+    <a href="#news-trends">Trends</a>
+    <a href="#seats-117">117 Seats</a>
+    <a href="#print-samples">Samples</a>
+    <a class="mobile-wa" href="https://api.whatsapp.com/send?text=Punjab%202027%20Election%20Briefing%20%E2%80%94%20https%3A%2F%2Fshiwriti.github.io%2Fpunjab.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </nav>
 </body>
 </html>
