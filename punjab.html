@@ -623,7 +623,7 @@
           </div>
         </div>
 
-        <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="grid-3" style="margin-bottom: 16px;">
           <div class="card card-accent">
             <div class="stat-num">59</div>
             <div class="stat-label">Seats needed for a majority</div>
@@ -639,6 +639,11 @@
             <div class="stat-label">BJP 2022 vs 2024 vote share</div>
             <div class="stat-desc">Nearly tripled between 2022 Assembly and 2024 Lok Sabha; SAD fell in every contest shown.</div>
           </div>
+        </div>
+
+        <div class="caveat-box" style="margin-top:0;margin-bottom:20px;">
+          <strong>What this means for Congress</strong>
+          <p style="margin-top:6px;font-size:14px;">Congress moved from <strong>23.0% (18 seats won)</strong> in 2022 to <strong>26.3% (37 segments led)</strong> in the 2024 Lok Sabha and polled <strong>27.6%</strong> in Vote Vibe (12 Nov 2026) — still <strong>22 segments short</strong> of the 59-seat majority mark. Reaching 59 requires defending the 18 seats won in 2022 and converting close second-place battlegrounds. <span style="color:var(--subtle);">(EC 2022; PTI 2024; Vote Vibe 12 Nov 2026 — polls are not results.)</span></p>
         </div>
 
         <div class="grid-2" id="pe-charts-wrap">
@@ -755,6 +760,11 @@
 
         <div class="grid-4" style="margin-top: 20px;" id="issues-cards"></div>
 
+        <div class="caveat-box" style="margin-top:20px;">
+          <strong>What this means for Congress</strong>
+          <p style="margin-top:6px;font-size:14px;">Sitting-MLA unhappiness (<strong>52.4%</strong>, +7.1 pts) and state-govt unhappiness (<strong>42.9%</strong>, +7.5 pts) are both rising, while drugs leads voter concerns (<strong>31.1%</strong>, +5.4 pts). Vote Vibe (12 Nov 2026) cites Congress as strongest among <strong>18–24 voters (38.8%)</strong>, while trailing in <strong>urban seats (23.6% vs AAP’s 36.6%)</strong> — making local ward delivery, drugs, and jobs the sharpest focus areas.</p>
+        </div>
+
         <div class="card" style="margin-top: 20px;">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
             <h3>Position at 24 Dec 2026</h3>
@@ -841,6 +851,7 @@
                 <li><strong style="color: var(--ink);">Confirmed by the field team</strong> as a real local issue</li>
               </ol>
               <p class="source-note">Rule note: A single busy website or wire story copied across outlets counts as one source.</p>
+              <p style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--ink);"><strong style="color:var(--gold);">For Congress:</strong> When an issue crosses 2× normal across News &amp; YouTube, verify locally and ship a same-day response (60-sec Punjabi video + WhatsApp card + district press note).</p>
             </div>
 
             <div class="card">
@@ -942,6 +953,7 @@
               <li>Flag <strong style="color: var(--ink);">Malwa, Majha, or Doaba</strong> regional phrasing when unsure.</li>
               <li>Preserve terms like <strong style="color: var(--ink);">“Panthic”</strong> with a short context note rather than translating as “sectarian”.</li>
             </ul>
+            <p style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink);"><strong style="color:var(--gold);">For Congress:</strong> Using exact regional terms in Punjabi reels, WhatsApp cards, and print leaflets keeps every local campaign message natural and respectful across Majha, Doaba, and Malwa.</p>
           </div>
         </div>
 
@@ -1185,7 +1197,8 @@
             <div class="maj-line" aria-hidden="true"></div>
             <div class="maj-line-lbl">59 seats needed for majority (out of 117)</div>
           </div>
-          <div class="summary-pills" id="swing-counts" style="justify-content:center;margin-bottom:16px;"></div>
+          <div class="summary-pills" id="swing-counts" style="justify-content:center;margin-bottom:10px;"></div>
+          <p id="congress-majority-check" style="text-align:center;font-size:13.5px;color:var(--gold);font-weight:600;margin-bottom:14px;">Congress: 18 / 59 seats (41 short of majority)</p>
 
           <div class="swing-grid">
             <div class="swing-control">
@@ -2584,6 +2597,13 @@
           note.textContent = flips === 0
             ? "Matches the verified 2022 ECI Assembly result (AAP 92 · Congress 18 · SAD 3 · BJP 2 · Others 2). Move any slider to test hypothetical shifts."
             : flips + " seat" + (flips === 1 ? "" : "s") + " would flip vs 2022 under this illustrative scenario (not a prediction).";
+          const cmc = document.getElementById("congress-majority-check");
+          if (cmc) {
+            const incN = wins.INC;
+            cmc.textContent = incN >= 59
+              ? "Congress: " + incN + " / 59 seats — majority reached (+" + (incN - 59) + " above mark)"
+              : "Congress: " + incN + " / 59 seats (" + (59 - incN) + " short of majority)";
+          }
         }
 
         [sAap, sInc, sSad, sBjp, sPool, sXfer].forEach(c => {
