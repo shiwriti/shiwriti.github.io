@@ -1129,20 +1129,20 @@
             <path class="region-shape" data-region="Majha" tabindex="0" role="button" aria-label="Filter to Majha (25 seats)"
               d="M95,18 L158,14 L182,42 L162,76 L112,84 L74,70 L68,42 Z"
               fill="#284768" stroke="#0c1725" stroke-width="2"/>
-            <text x="124" y="48" text-anchor="middle" fill="#f4f5f7" font-size="13" font-weight="700" pointer-events="none">MAJHA</text>
-            <text x="124" y="64" text-anchor="middle" fill="#efd092" font-size="11" pointer-events="none">25 seats</text>
+            <text x="124" y="48" text-anchor="middle" fill="#f4f5f7" font-size="13" font-weight="700" pointer-events="none">माझा</text>
+            <text x="124" y="64" text-anchor="middle" fill="#efd092" font-size="11" pointer-events="none">25 सीट्स</text>
             <!-- Doaba (East-Central) -->
-            <path class="region-shape" data-region="Doaba" tabindex="0" role="button" aria-label="Filter to Doaba (23 seats)"
+            <path class="region-shape" data-region="Doaba" tabindex="0" role="button" aria-label="दोआबा फ़िल्टर (23 सीट्स)"
               d="M112,84 L162,76 L198,96 L186,128 L128,128 L98,108 Z"
               fill="#315a4d" stroke="#0c1725" stroke-width="2"/>
-            <text x="148" y="102" text-anchor="middle" fill="#f4f5f7" font-size="12.5" font-weight="700" pointer-events="none">DOABA</text>
-            <text x="148" y="117" text-anchor="middle" fill="#efd092" font-size="10.5" pointer-events="none">23 seats</text>
+            <text x="148" y="102" text-anchor="middle" fill="#f4f5f7" font-size="12.5" font-weight="700" pointer-events="none">दोआबा</text>
+            <text x="148" y="117" text-anchor="middle" fill="#efd092" font-size="10.5" pointer-events="none">23 सीट्स</text>
             <!-- Malwa (South-West & South-East) -->
-            <path class="region-shape" data-region="Malwa" tabindex="0" role="button" aria-label="Filter to Malwa (69 seats)"
+            <path class="region-shape" data-region="Malwa" tabindex="0" role="button" aria-label="मालवा फ़िल्टर (69 सीट्स)"
               d="M34,116 L98,108 L128,128 L186,128 L226,148 L210,192 L134,206 L52,188 L22,150 Z"
               fill="#6a5230" stroke="#0c1725" stroke-width="2"/>
-            <text x="122" y="162" text-anchor="middle" fill="#f4f5f7" font-size="14" font-weight="700" pointer-events="none">MALWA</text>
-            <text x="122" y="179" text-anchor="middle" fill="#efd092" font-size="11.5" pointer-events="none">69 seats</text>
+            <text x="122" y="162" text-anchor="middle" fill="#f4f5f7" font-size="14" font-weight="700" pointer-events="none">मालवा</text>
+            <text x="122" y="179" text-anchor="middle" fill="#efd092" font-size="11.5" pointer-events="none">69 सीट्स</text>
           </svg>
           <div>
             <h3 style="margin-bottom:6px;">किसी रीजन पर क्लिक करके 117 सीट्स फ़िल्टर करें</h3>
@@ -1195,7 +1195,7 @@
             </div>
           </div>
           <div class="filters-bar">
-            <input id="seat-search" type="search" placeholder="Search constituency or AC number…" aria-label="Search constituency or AC number">
+            <input id="seat-search" type="search" placeholder="सीट का नाम या AC नंबर खोजें…" aria-label="सीट का नाम या AC नंबर खोजें">
             <select id="seat-tier-filter" aria-label="Filter by priority tier">
               <option value="">सभी प्रायोरिटी टियर्स</option>
               <option value="Defend (Won 2022)">डिफ़ेंड (2022 जीतीं)</option>
@@ -2474,7 +2474,7 @@
           ["Rebuild (3rd or lower)", "pill"]
         ].forEach(item => {
           if (counts[item[0]]) {
-            summaryHost.appendChild(el("span", { class: "pill " + item[1] }, item[0] + ": " + counts[item[0]]));
+            summaryHost.appendChild(el("span", { class: "pill " + item[1] }, hiTier(item[0]) + ": " + counts[item[0]]));
           }
         });
 
