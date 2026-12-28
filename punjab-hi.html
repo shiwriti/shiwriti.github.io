@@ -2233,12 +2233,12 @@
           pill.classList.add('pill-warn');
           heroBadge.classList.add('pill-warn');
           title.textContent = mode === 'error'
-            ? 'SAMPLE DATA: Live updates temporarily unavailable'
-            : 'SAMPLE DATA: Illustrative news trends';
+            ? 'सैंपल डेटा: लाइव अपडेट्स अभी उपलब्ध नहीं हैं'
+            : 'सैंपल डेटा: उदाहरण न्यूज़ ट्रेंड्स';
           desc.textContent = detail;
-          pill.textContent = 'SAMPLE DATA';
-          heroBadge.textContent = 'News trends: Sample data';
-          sourceNote.textContent = 'Illustrative sample data. Not live articles, X trends, or voter opinion.';
+          pill.textContent = 'सैंपल डेटा';
+          heroBadge.textContent = 'न्यूज़ ट्रेंड्स: सैंपल डेटा';
+          sourceNote.textContent = 'उदाहरण सैंपल डेटा। ये लाइव आर्टिकल, X ट्रेंड्स या वोटर सर्वे नहीं हैं।';
         }
       }
 
@@ -2276,10 +2276,10 @@
           trendRows = normalizeCsvRows(text);
           const dates = trendRows.map(r => r.date).sort();
           const latest = dates[dates.length - 1];
-          setTrendsStatus('live', `Updated through ${latest}. Public news article counts across English, Hindi, and Punjabi sources.`);
+          setTrendsStatus('live', `${latest} तक अपडेटेड। इंग्लिश, हिन्दी और पंजाबी सोर्सेज़ से पब्लिक न्यूज़ आर्टिकल काउंट्स।`);
         } catch (err) {
           trendRows = SAMPLE_COUNTS.slice();
-          setTrendsStatus('error', 'Live updates are temporarily unavailable. Showing illustrative sample data instead.');
+          setTrendsStatus('error', 'लाइव अपडेट्स अभी उपलब्ध नहीं हैं। इसकी जगह सैंपल डेटा दिखाया जा रहा है।');
         }
         populateIssueSelect();
         renderTrendsChart();
