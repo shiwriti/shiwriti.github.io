@@ -2504,27 +2504,28 @@
           return list;
         }
 
+
         function renderSeats() {
           const rows = getFiltered();
           lastFiltered = rows;
-          countPill.textContent = rows.length + " of " + SEATS_117.length + " seats";
+          countPill.textContent = SEATS_117.length + " में से " + rows.length + " सीट्स";
           clearNode(tbody);
           if (!rows.length) {
             const tr = el("tr");
-            tr.appendChild(el("td", { colspan: "11", style: "color:var(--subtle);font-style:italic;" }, "No seats match your filters."));
+            tr.appendChild(el("td", { colspan: "11", style: "color:var(--subtle);font-style:italic;" }, "इस फ़िल्टर से कोई सीट नहीं मिली।"));
             tbody.appendChild(tr);
             return;
           }
           rows.forEach(s => {
-            const tr = el("tr", { class: "seat-row-click", tabindex: "0", role: "button", "aria-label": "Open snapshot for " + s[1] });
+            const tr = el("tr", { class: "seat-row-click", tabindex: "0", role: "button", "aria-label": hiSeat(s) + " स्नैपशॉट खोलें" });
             tr.addEventListener("click", ev => { if (ev.target.tagName !== "A") openSeatModal(s); });
             tr.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openSeatModal(s); } });
             tr.appendChild(el("td", { class: "num" }, s[0]));
-            tr.appendChild(el("td", { style: "color:var(--ink);font-weight:500;" }, s[1]));
-            tr.appendChild(el("td", { style: "color:var(--subtle);" }, s[10] || "—"));
-            tr.appendChild(el("td", {}, s[8] || "—"));
-            tr.appendChild(el("td", { style: "color:var(--ink);font-weight:600;" }, s[2]));
-            tr.appendChild(el("td", { style: "color:var(--gold);font-weight:600;" }, s[9] || "—"));
+            tr.appendChild(el("td", { style: "color:var(--ink);font-weight:500;" }, hiSeat(s)));
+            tr.appendChild(el("td", { style: "color:var(--subtle);" }, hiRegion(s[10])));
+            tr.appendChild(el("td", {}, hiParty(s[8])));
+            tr.appendChild(el("td", { style: "color:var(--ink);font-weight:600;" }, hiParty(s[2])));
+            tr.appendChild(el("td", { style: "color:var(--gold);font-weight:600;" }, hiParty(s[9])));
             tr.appendChild(el("td", { class: "num" }, Number(s[3]).toFixed(2) + "%"));
             tr.appendChild(el("td", { class: "num" }, Number(s[4]).toFixed(2) + "%"));
             tr.appendChild(el("td", { class: "num" }, s[5] !== "" ? s[5] : "—"));
@@ -2532,7 +2533,7 @@
               : s[6].indexOf("Battleground") === 0 ? "pill pill-gold"
               : s[6].indexOf("Target") === 0 ? "pill pill-warn" : "pill";
             const tTd = el("td");
-            tTd.appendChild(el("span", { class: tCls }, s[6]));
+            tTd.appendChild(el("span", { class: tCls }, hiTier(s[6])));
             tr.appendChild(tTd);
             const srcTd = el("td");
             if (s[7] && s[7].indexOf("https://") === 0) {
@@ -2618,17 +2619,46 @@
       initIssues();
       initTrends();
       initStrategy();
+
+      const HI_REGION = { Majha: "माझा", Doaba: "दोआबा", Malwa: "मालवा" };
+      const HI_PARTY = { Congress: "कांग्रेस", Others: "अन्य" };
+      const HI_TIER = {
+        "Defend (Won 2022)": "डिफ़ेंड (2022 जीतीं)",
+        "Battleground (2nd, <=10% gap)": "बैटलग्राउंड (दूसरा, ≤10% अंतर)",
+        "Target (2nd, >10% gap)": "टारगेट (दूसरा, >10% अंतर)",
+        "Rebuild (3rd or lower)": "रीबिल्ड (तीसरा या नीचे)"
+      };
+      const HI_SEAT_NAME = {
+        1:"सुजानपुर",2:"भोआ",3:"पठानकोट",4:"गुरदासपुर",5:"दीना नगर",6:"कादियाँ",7:"बटाला",8:"श्री हरगोबिंदपुर",9:"फ़तेहगढ़ चूड़ियाँ",10:"डेरा बाबा नानक",
+        11:"अजनाला",12:"राजा सांसी",13:"मजीठा",14:"जंडियाला",15:"अमृतसर नॉर्थ",16:"अमृतसर वेस्ट",17:"अमृतसर सेंट्रल",18:"अमृतसर ईस्ट",19:"अमृतसर साउथ",20:"अटारी",
+        21:"तरन तारन",22:"खेम करण",23:"पट्टी",24:"खडूर साहिब",25:"बाबा बकाला",
+        26:"भुलत्थ",27:"कपूरथला",28:"सुल्तानपुर लोधी",29:"फगवाड़ा",30:"फिल्लौर",31:"नकोदर",32:"शाहकोट",33:"करतारपुर",34:"जालंधर वेस्ट",35:"जालंधर सेंट्रल",
+        36:"जालंधर नॉर्थ",37:"जालंधर कैंट",38:"आदमपुर",39:"मुकेरियाँ",40:"दसूया",41:"उड़मुड़",42:"शाम चौरासी",43:"होशियारपुर",44:"चब्बेवाल",45:"गढ़शंकर",
+        46:"बंगा",47:"नवांशहर",48:"बलाचौर",
+        49:"आनंदपुर साहिब",50:"रूपनगर",51:"चमकौर साहिब",52:"खरड़",53:"एस.ए.एस. नगर (मोहाली)",54:"बस्सी पठाना",55:"फ़तेहगढ़ साहिब",56:"अमलोह",57:"खन्ना",58:"समराला",
+        59:"साहनेवाल",60:"लुधियाना ईस्ट",61:"लुधियाना साउथ",62:"आत्म नगर",63:"लुधियाना सेंट्रल",64:"लुधियाना वेस्ट",65:"लुधियाना नॉर्थ",66:"गिल",67:"पायल",68:"दाखा",
+        69:"रायकोट",70:"जगराँव",71:"निहाल सिंहवाला",72:"बाघा पुराना",73:"मोगा",74:"धर्मकोट",75:"ज़ीरा",76:"फ़िरोज़पुर सिटी",77:"फ़िरोज़पुर रूरल",78:"गुरु हर सहाय",
+        79:"जलालाबाद",80:"फ़ाज़िल्का",81:"अबोहर",82:"बल्लूआना",83:"लंबी",84:"गिद्दड़बाहा",85:"मलोट",86:"मुक्तसर",87:"फ़रीदकोट",88:"कोटकपूरा",
+        89:"जैतू",90:"रामपुरा फूल",91:"भुच्चो मंडी",92:"बठिंडा अर्बन",93:"बठिंडा रूरल",94:"तलवंडी साबो",95:"मौड़",96:"मानसा",97:"सरदूलगढ़",98:"बुढलाडा",
+        99:"लहरा",100:"दिड़बा",101:"सुनाम",102:"भदौड़",103:"बरनाला",104:"महल कलाँ",105:"मालेरकोटला",106:"अमरगढ़",107:"धूरी",108:"संगरूर",
+        109:"नाभा",110:"पटियाला रूरल",111:"राजपुरा",112:"डेरा बस्सी",113:"घनौर",114:"सनौर",115:"पटियाला",116:"समाना",117:"शुतराना"
+      };
+      function hiSeat(s) { return HI_SEAT_NAME[s[0]] || s[1]; }
+      function hiRegion(r) { return HI_REGION[r] || r || "—"; }
+      function hiParty(x) { return HI_PARTY[x] || x || "—"; }
+      function hiTier(t) { return HI_TIER[t] || t; }
+
       function openSeatModal(s) {
         const modal = document.getElementById("seat-modal");
         document.getElementById("modal-seat-kicker").textContent = "AC " + s[0] + " · " + (s[10] || "Punjab") + (s[11] ? " · " + s[11] : "");
-        document.getElementById("modal-seat-title").textContent = s[1];
+        document.getElementById("modal-seat-title").textContent = (typeof hiSeat === "function" ? hiSeat(s) : s[1]);
         const badges = document.getElementById("modal-badges");
         clearNode(badges);
         badges.appendChild(el("span", { class: "pill" }, "2017: " + s[8]));
         badges.appendChild(el("span", { class: "pill pill-ok" }, "2022: " + s[2]));
         badges.appendChild(el("span", { class: "pill pill-gold" }, "2024 Lead: " + s[9]));
         document.getElementById("modal-meta").textContent =
-          "2022 Margin: " + Number(s[3]).toFixed(2) + "% · Congress 2022: " + Number(s[4]).toFixed(2) + "% (Rank " + (s[5] || "—") + ") · Tier: " + s[6];
+          "2022 मार्जिन: " + Number(s[3]).toFixed(2) + "% · कांग्रेस 2022: " + Number(s[4]).toFixed(2) + "% (रैंक " + (s[5] || "—") + ") · टियर: " + (typeof hiTier === "function" ? hiTier(s[6]) : s[6]);
         const bars = document.getElementById("modal-bars");
         clearNode(bars);
         const sh = SEAT_SHARES_2022[String(s[0])] || [0,0,0,0,0];
