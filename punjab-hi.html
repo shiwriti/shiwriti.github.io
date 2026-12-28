@@ -1896,7 +1896,7 @@
       function initIssues() {
         renderGroupedBarChart(
           'issues-chart',
-          ['Drugs\ntop issue', 'Jobs &\nmigration', 'Unhappy:\nstate govt', 'Unhappy:\nsitting MLA'],
+          ['नशा\nसबसे बड़ा मुद्दा', 'नौकरी और\nपलायन', 'नाराज़गी:\nराज्य सरकार', 'नाराज़गी:\nमौजूदा MLA'],
           [
             { label: '25 Aug 2026', color: '#8da0b6', values: ISSUES.map(i => i.aug) },
             { label: '12 Nov 2026', color: '#d6aa55', values: ISSUES.map(i => i.nov) }
@@ -1911,7 +1911,7 @@
         ISSUES.forEach(item => {
           const diff = item.nov - item.aug;
           const sign = diff > 0 ? '+' : '−';
-          const diffText = `${sign}${Math.abs(diff).toFixed(1)} pts`;
+          const diffText = `${sign}${Math.abs(diff).toFixed(1)} अंक`;
 
           const tr = el('tr');
           tr.appendChild(el('td', { style: 'color:var(--ink)' }, item.measure));
