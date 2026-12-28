@@ -2028,12 +2028,27 @@
         return `${r.issue} · ${r.source}`;
       }
 
+      function hiIssueLabel(s) {
+        if (!s) return s;
+        return String(s)
+          .replace(/Drugs/gi, 'ड्रग्स')
+          .replace(/Jobs and migration/gi, 'नौकरी और पलायन')
+          .replace(/Law and order/gi, 'क़ानून-व्यवस्था')
+          .replace(/Farmers and MSP/gi, 'किसान और MSP')
+          .replace(/Electricity and water/gi, 'बिजली और पानी')
+          .replace(/Health and education/gi, 'स्वास्थ्य और शिक्षा')
+          .replace(/Punjab election 2027/gi, 'पंजाब इलेक्शन 2027')
+          .replace(/Punjab election/gi, 'पंजाब इलेक्शन')
+          .replace(/YouTube/gi, 'यूट्यूब')
+          .replace(/News/gi, 'न्यूज़');
+      }
+
       function populateIssueSelect() {
         const select = document.getElementById('issue-select');
         clearNode(select);
         const keys = Array.from(new Set(trendRows.map(seriesKey)));
         keys.forEach(k => {
-          select.appendChild(el('option', { value: k }, k));
+          select.appendChild(el('option', { value: k }, hiIssueLabel(k)));
         });
       }
 
@@ -2048,18 +2063,18 @@
         const host = document.getElementById('trends-chart');
         clearNode(host);
 
-        document.getElementById('trends-chart-title').textContent = chosen || 'News article counts';
+        document.getElementById('trends-chart-title').textContent = chosen ? hiIssueLabel(chosen) : 'न्यूज़ आर्टिकल काउंट्स';
         document.getElementById('trends-chart-sub').textContent = isSampleTrends
-          ? `SAMPLE DATA · Last ${rows.length} days (daily news items vs previous 7-day average)`
-          : `Last ${rows.length} days (daily news items vs previous 7-day average)`;
+          ? `सैंपल डेटा · पिछले ${rows.length} दिन (डेली न्यूज़ बनाम पिछले 7 दिन का एवरेज)`
+          : `पिछले ${rows.length} दिन (डेली न्यूज़ बनाम पिछले 7 दिन का एवरेज)`;
 
         const latest = rows[rows.length - 1];
         document.getElementById('trends-latest-pill').textContent = latest
-          ? `Latest: ${latest.items} (${latest.date})`
-          : 'Latest: —';
+          ? `लेटेस्ट: ${latest.items} (${latest.date})`
+          : 'लेटेस्ट: —';
 
         if (!rows.length) {
-          host.appendChild(el('p', { class: 'source-note' }, 'No rows available for this issue.'));
+          host.appendChild(el('p', { class: 'source-note' }, 'इस मुद्दे के लिए कोई डेटा उपलब्ध नहीं है।'));
           return;
         }
 
@@ -2207,11 +2222,11 @@
           banner.classList.add('banner-live');
           pill.classList.add('pill-ok');
           heroBadge.classList.add('pill-ok');
-          title.textContent = 'Live news trends';
+          title.textContent = 'लाइव न्यूज़ ट्रेंड्स';
           desc.textContent = detail;
-          pill.textContent = 'Live';
-          heroBadge.textContent = 'News trends: Live';
-          sourceNote.textContent = 'Public news article counts tracked daily across English, Hindi, and Punjabi sources. Not X trends or voter opinion.';
+          pill.textContent = 'लाइव';
+          heroBadge.textContent = 'न्यूज़ ट्रेंड्स: लाइव';
+          sourceNote.textContent = 'इंग्लिश, हिन्दी और पंजाबी सोर्सेज़ से रोज़ ट्रैक किए गए पब्लिक न्यूज़ काउंट्स। ये X ट्रेंड्स या वोटर सर्वे नहीं हैं।';
         } else {
           isSampleTrends = true;
           banner.classList.add('banner-sample');
@@ -2773,10 +2788,10 @@
       const GT_PUNJAB = [["2026-09-25",24,38,0,0],["2026-09-26",44,27,0,0],["2026-09-27",28,0,0,0],["2026-09-28",34,36,0,0],["2026-09-29",0,0,0,0],["2026-09-30",39,39,24,0],["2026-10-01",41,32,0,0],["2026-10-02",0,31,0,0],["2026-10-03",31,35,0,0],["2026-10-04",30,28,0,0],["2026-10-05",30,49,0,23],["2026-10-06",31,39,0,0],["2026-10-07",34,36,0,0],["2026-10-08",22,41,0,0],["2026-10-09",27,0,0,0],["2026-10-10",0,29,0,0],["2026-10-11",26,34,0,0],["2026-10-12",30,39,0,0],["2026-10-13",50,36,0,26],["2026-10-14",31,38,0,0],["2026-10-15",54,31,0,34],["2026-10-16",27,33,33,0],["2026-10-17",0,27,0,0],["2026-10-18",0,0,0,0],["2026-10-19",0,39,0,0],["2026-10-20",0,0,29,0],["2026-10-21",31,50,0,0],["2026-10-22",25,35,0,0],["2026-10-23",27,38,0,0],["2026-10-24",0,0,0,0],["2026-10-25",42,0,0,0],["2026-10-26",0,43,0,0],["2026-10-27",53,39,0,0],["2026-10-28",50,36,0,0],["2026-10-29",31,0,0,29],["2026-10-30",0,0,0,0],["2026-10-31",51,0,0,0],["2026-11-01",48,42,0,0],["2026-11-02",44,37,0,0],["2026-11-03",28,39,0,0],["2026-11-04",51,31,0,0],["2026-11-05",0,0,0,0],["2026-11-06",38,28,0,0],["2026-11-07",0,31,0,0],["2026-11-08",60,0,0,0],["2026-11-09",29,0,0,0],["2026-11-10",31,33,0,0],["2026-11-11",45,40,0,0],["2026-11-12",62,43,0,0],["2026-11-13",51,42,0,0],["2026-11-14",50,0,0,0],["2026-11-15",30,0,0,0],["2026-11-16",37,29,0,0],["2026-11-17",30,31,0,0],["2026-11-18",69,36,0,0],["2026-11-19",34,40,0,0],["2026-11-20",35,0,0,0],["2026-11-21",0,0,0,0],["2026-11-22",43,0,0,0],["2026-11-23",51,37,30,0],["2026-11-24",70,0,0,0],["2026-11-25",82,0,0,0],["2026-11-26",70,0,0,29],["2026-11-27",49,45,0,0],["2026-11-28",63,0,0,0],["2026-11-29",32,0,0,0],["2026-11-30",100,0,0,0],["2026-12-01",70,0,41,0],["2026-12-02",55,31,0,28],["2026-12-03",53,32,32,0],["2026-12-04",51,57,0,0],["2026-12-05",78,0,0,0],["2026-12-06",62,0,0,0],["2026-12-07",52,31,0,0],["2026-12-08",47,36,0,0],["2026-12-09",59,31,0,32],["2026-12-10",49,34,0,0],["2026-12-11",39,33,10,10],["2026-12-12",38,33,8,10],["2026-12-13",43,27,11,10],["2026-12-14",42,36,7,13],["2026-12-15",55,37,8,18],["2026-12-16",48,32,7,15],["2026-12-17",59,37,8,13],["2026-12-18",63,45,11,12],["2026-12-19",52,35,11,11],["2026-12-20",55,33,13,13],["2026-12-21",67,38,11,15],["2026-12-22",67,39,9,14],["2026-12-23",59,37,14,27],["2026-12-24",54,41,10,11],["2026-12-25",59,34,8,10]];
       function initGoogleTrends() {
         const series = [
-          { idx: 1, label: "Punjab election", color: "#ffd166", on: true },
-          { idx: 2, label: "Punjab jobs", color: "#4cc9f0", on: true },
-          { idx: 3, label: "Drugs (chitta + drugs)", color: "#ff5d73", on: true },
-          { idx: 4, label: "farmers", color: "#38d39f", on: true }
+          { idx: 1, label: "पंजाब इलेक्शन", color: "#ffd166", on: true },
+          { idx: 2, label: "पंजाब जॉब्स", color: "#4cc9f0", on: true },
+          { idx: 3, label: "ड्रग्स (चिट्टा + ड्रग्स)", color: "#ff5d73", on: true },
+          { idx: 4, label: "किसान", color: "#38d39f", on: true }
         ];
         const togHost = document.getElementById("gt-toggles");
         const legHost = document.getElementById("gt-legend");
